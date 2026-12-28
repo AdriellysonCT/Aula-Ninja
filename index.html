@@ -80,7 +80,33 @@ main{min-width:0;padding:28px clamp(18px,4vw,58px) 70px;max-width:1400px;width:1
 .lightbox{position:fixed;inset:0;background:#000000d9;display:none;place-items:center;padding:20px;z-index:1100;cursor:zoom-out}
 .lightbox.open{display:grid}
 .lightbox img{max-width:min(1200px,96vw);max-height:92vh;border-radius:14px;border:1px solid #3d3026;box-shadow:0 20px 60px #000}
-@media(max-width:850px){.progressbox{display:block;padding:10px 12px}.progressbox small{display:none}.progressrow{margin-bottom:6px;font-size:.8rem}}
+@media(max-width:850px){
+  html,body{overflow-x:hidden}
+  .sidebar{position:sticky;top:0;z-index:100;background:#101114f2;backdrop-filter:blur(10px);padding:10px 14px 8px;gap:8px;overflow:visible}
+  .brand{gap:10px}.mark{width:34px;height:34px;border-radius:10px;font-size:18px}.brand strong{font-size:.92rem}.brand small{font-size:.66rem}
+  .progressbox{display:block;padding:8px 11px;border-radius:11px}.progressbox small{display:none}.progressrow{margin-bottom:5px;font-size:.75rem}.track{height:6px}
+  .nav{display:flex;gap:6px;overflow-x:auto;padding:2px 0 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;mask-image:linear-gradient(90deg,#000 90%,transparent)}
+  .nav::-webkit-scrollbar{display:none}
+  .nav button{flex:0 0 auto;white-space:nowrap;padding:7px 11px;font-size:.78rem;border-radius:99px;background:#181b20;border:1px solid var(--line);scroll-snap-align:start}
+  .nav button.active{background:#2d1f14;border-color:var(--orange);box-shadow:none}
+  .nav .num{width:auto}
+  main{padding:14px 14px 48px}
+  .topbar{margin-bottom:14px;gap:10px}
+  .top-actions{gap:6px;flex-wrap:nowrap}
+  .ghost{padding:7px 10px;font-size:.76rem;white-space:nowrap;text-align:center}
+  .hero{padding:20px 18px;border-radius:18px;margin-bottom:18px}
+  .hero h1{font-size:clamp(1.65rem,7vw,2.2rem);margin:6px 0 10px}
+  .hero p{font-size:.94rem;margin:0 0 18px}
+  .hero .btn{width:100%;text-align:center;padding:13px 16px}
+  .course-table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .stepnav{flex-wrap:wrap;gap:8px}.stepnav button{flex:1 1 140px;padding:11px 12px;font-size:.86rem}
+  .toast{left:14px;right:14px;bottom:16px;text-align:center}
+}
+@media(max-width:480px){
+  .topbar{gap:8px}.top-actions{display:grid;grid-template-columns:1fr 1fr 1.35fr;width:100%}
+  .ghost{padding:7px 6px;font-size:.72rem}
+  .stats{grid-template-columns:repeat(3,1fr);gap:6px}.stat{padding:10px 8px;text-align:center}.stat b{font-size:.98rem}.stat span{font-size:.66rem;line-height:1.25;display:block}
+}
 
 </style>
 </head>
@@ -520,7 +546,7 @@ const lessons=['lesson1','lesson2','lesson3','simulator','lesson4','lesson5','ne
 let done=JSON.parse(localStorage.getItem('fnAcademyDone')||'[]');
 function checkNegotiationPractice(){const v=document.querySelector('input[name="negPractice"]:checked');const f=document.getElementById('negPracticeFeedback');f.className='feedback show '+(v&&v.value==='b'?'ok':'no');f.textContent=!v?'Escolha uma resposta primeiro.':v.value==='b'?'Boa escolha! Você reconhece a preocupação, faz uma pergunta e oferece uma avaliação sem pressionar nem prometer resultados.':'Essa resposta pode gerar resistência ou criar uma promessa indevida. Tente novamente: escute, entenda o sistema atual e apresente o Fome Ninja como uma opção para avaliar.';}
 function updateProgress(){let n=done.length;let p=Math.round(n/lessons.length*100);document.getElementById('progressText').textContent=p+'%';document.getElementById('progressFill').style.width=p+'%';document.getElementById('progressSub').textContent=n===0?'Comece pelo primeiro módulo':n+' de '+lessons.length+' etapas concluídas';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('done',done.includes(b.dataset.page)));}
-function go(id){document.querySelectorAll('.page').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.nav button').forEach(b=>{const a=b.dataset.page===id;b.classList.toggle('active',a);if(a)b.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});});window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
 function complete(id,next){if(!done.includes(id))done.push(id);localStorage.setItem('fnAcademyDone',JSON.stringify(done));updateProgress();go(next);}
 let toastTimer;function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
