@@ -99,7 +99,7 @@ main{min-width:0;padding:28px clamp(18px,4vw,58px) 70px;max-width:1400px;width:1
   <button data-page="lesson4"><span class="num">04</span> Entregas e operação</button>
   <button data-page="lesson5"><span class="num">05</span> Como vender</button>
   <button data-page="negotiation"><span class="num">06</span> Negociação avançada</button>
-  <button data-page="objections">◇ Objeções</button>
+  <button data-page="objections"><span class="num">07</span> Objeções</button>
   <button data-page="followup"><span class="num">08</span> Acompanhamento e suporte</button>
   <button data-page="quiz">✓ Desafio final</button>
  </nav>
@@ -439,6 +439,14 @@ main{min-width:0;padding:28px clamp(18px,4vw,58px) 70px;max-width:1400px;width:1
 <div class="course-grid"><div class="course-card"><h3>Quer avançar</h3><p>“Ótimo. Vou encaminhar seu contato para o suporte orientar os próximos passos.”</p></div><div class="course-card"><h3>Vai falar com sócio</h3><p>“Posso enviar um resumo das condições para vocês avaliarem juntos?”</p></div><div class="course-card"><h3>Quer pensar</h3><p>“Claro. Posso retornar no dia que for melhor para você?”</p></div><div class="course-card"><h3>Não tem interesse</h3><p>“Entendo. Obrigado por me receber. Respeito sua decisão.”</p></div></div>
 <p>Não invente escassez, não diga que a condição acaba hoje se isso não for verdade e não ofereça desconto sem autorização. A confiança é mais importante do que conseguir uma resposta imediata.</p></div>
 
+<div class="course-unit"><span class="course-kicker">Carta na manga · Último recurso</span><h2>Escada de negociação e contraproposta final</h2>
+<p>Quando o dono do restaurante gosta do projeto mas trava especificamente na <b>mensalidade</b>, o erro mais comum é ceder logo de cara. Siga esta escada em ordem — a condição especial só entra <b>nas últimas</b>, se você já tiver defendido o valor e o cliente continuar travado.</p>
+<div class="course-step"><div class="stepnum">1</div><div><h3>Defenda a oferta padrão primeiro</h3><p>Mostre que, na prática, o risco já é zero: são <b>3 meses grátis</b> e, depois disso, a mensalidade de R$ 50 só existe se o restaurante vender <b>pelo menos R$ 2.000/mês</b> no Fome Ninja. Se vender menos, já não paga mensalidade.</p></div></div>
+<div class="course-step"><div class="stepnum">2</div><div><h3>Confirme se a mensalidade é o único impedimento</h3><p>Antes de oferecer qualquer condição especial, pergunte: <i>“Se a questão da mensalidade ficar resolvida para você testar com calma, faz sentido a gente cadastrar seu restaurante?”</i> Isso evita queimar a carta na manga à toa.</p></div></div>
+<div class="course-step"><div class="stepnum">3</div><div><h3>Use a contraproposta final (somente se travar de verdade)</h3><p>Se o cliente realmente só travar na mensalidade, apresente a condição especial de entrada com <b>critério claro</b>: sem mensalidade no início até o restaurante estar estruturado e gerando resultado no projeto, passando a valer a cobrança padrão apenas mais à frente, quando já estiver faturando.</p></div></div>
+<div class="course-script"><small>Fala pronta · Contraproposta final (último recurso)</small>“Olha, eu quero muito ter o seu restaurante como parceiro desde o começo. Como você está com receio da mensalidade, vou fazer o seguinte: consigo solicitar para a equipe uma condição especial de entrada sem mensalidade até o seu restaurante engrenar e começar a ter retorno aqui dentro. Aí, lá na frente, quando você já estiver vendendo bem e vendo resultado, a gente ativa a mensalidade normal. Assim você entra sem custo fixo nenhum e só paga quando realmente valer a pena. Fechado?”</div>
+<div class="course-note warn"><b>Regras obrigatórias da carta na manga:</b><br>• <b>Nunca</b> ofereça isso no começo da conversa — tente fechar sempre na condição padrão primeiro.<br>• <b>Nunca</b> diga que é “sem mensalidade para sempre” se depois vai haver cobrança. Deixe claro que é uma condição inicial até o restaurante gerar retorno.<br>• <b>Sempre</b> anote a condição combinada ao encaminhar o contato para o suporte, para não haver desencontro no cadastro ou na cobrança.</div></div>
+
   <div class="stepnav"><button class="ghost" onclick="go('lesson5')">← Aula anterior</button><button class="btn" onclick="complete('negotiation','objections')">Concluir aula →</button></div>
  </section>
 
@@ -517,12 +525,7 @@ document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',(
 function complete(id,next){if(!done.includes(id))done.push(id);localStorage.setItem('fnAcademyDone',JSON.stringify(done));updateProgress();go(next);}
 let toastTimer;function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
 function copyText(t){if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>showToast('Texto copiado para a área de transferência!')).catch(()=>showToast('Não foi possível copiar automaticamente.'));}else alert(t);}
-document.getElementById('reset').onclick=()=>{if(confirm('Quer apagar o progresso salvo neste aparelho?')){done=[];localStorage.removeItem('fnAcademyDone');
-const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg');
-document.querySelectorAll('.visual-guide img').forEach(img=>{img.title='Clique para ampliar';img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');});});
-lb.addEventListener('click',()=>lb.classList.remove('open'));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
-updateProgress();go('home');}};
+document.getElementById('reset').onclick=()=>{if(confirm('Quer apagar o progresso salvo neste aparelho?')){done=[];localStorage.removeItem('fnAcademyDone');updateProgress();go('home');}};
 let scale=1;document.getElementById('fontUp').onclick=()=>{scale=Math.min(1.3,scale+.08);document.documentElement.style.setProperty('--scale',scale)};document.getElementById('fontDown').onclick=()=>{scale=Math.max(.9,scale-.08);document.documentElement.style.setProperty('--scale',scale)};
 const fmt=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
 function calc(){let sales=+salesEl.value,orders=+ordersEl.value,items=+itemsEl.value,price=+priceEl.value;let qty=orders*items,fee=price<=10?1:2,fees=qty*fee,monthly=sales>=2000?50:0;document.getElementById('salesOut').textContent='R$ '+sales.toLocaleString('pt-BR');document.getElementById('ordersOut').textContent=orders;document.getElementById('itemsOut').textContent=items;document.getElementById('priceOut').textContent=fmt(price);document.getElementById('feeTotal').textContent=fmt(fees);document.getElementById('feeRule').textContent=fmt(fee)+' por item × '+qty+' itens estimados';document.getElementById('qty').textContent=qty.toLocaleString('pt-BR');document.getElementById('unitFee').textContent=fmt(fee);document.getElementById('monthlyFee').textContent=fmt(monthly);document.getElementById('grandTotal').textContent=fmt(fees+monthly);}
@@ -530,14 +533,19 @@ const salesEl=document.getElementById('sales'),ordersEl=document.getElementById(
 const objections=[
 ['“Já trabalho com iFood. Por que usaria outro aplicativo?”','“A proposta não é pedir que você abandone o que já funciona. O Fome Ninja pode ser mais um canal de pedidos. Você pode conhecer a plataforma, avaliar as condições e decidir se faz sentido complementar seus canais atuais.”'],
 ['“Qual é a cobrança?”','“São três meses gratuitos. Depois, a mensalidade de R$ 50 só é aplicada se as vendas do restaurante atingirem pelo menos R$ 2.000 no mês. Também existe taxa por item: R$ 1 para itens de até R$ 10 e R$ 2 para itens acima de R$ 10.”'],
+['“Quero entrar, mas não quero pagar mensalidade.” (Contraproposta — último recurso)','“Primeiro reforce a regra padrão: você já tem 3 meses grátis e depois só paga R$ 50 se vender pelo menos R$ 2.000/mês. Se mesmo assim o cliente travar só nisso, use a carta na manga: ‘Consigo solicitar para a equipe uma condição especial de entrada sem mensalidade até o seu restaurante engrenar e começar a dar retorno aqui dentro; mais à frente, quando você já estiver vendendo bem, a gente ativa a mensalidade normal. Fechado?’ Sempre registre essa condição no repasse ao suporte.”'],
 ['“Vocês ficam com o dinheiro do restaurante?”','“O pagamento utiliza divisão automática (split), conforme as regras da transação. Cada participante recebe sua parte. Posso confirmar com a equipe os detalhes de tarifas e prazos de recebimento para te passar a informação correta.”'],
 ['“Sou obrigado a usar os entregadores de vocês?”','“Não. O estabelecimento pode continuar usando seus próprios entregadores ou solicitar entregadores da rede Ninja, conforme disponibilidade e cobertura.”'],
 ['“Vocês garantem que vou vender mais?”','“Nenhuma plataforma séria deve prometer um volume garantido de vendas. O que podemos oferecer é mais um canal digital para apresentar seus produtos e receber pedidos. O resultado depende de vários fatores, como divulgação, preço, atendimento e demanda.”'],
 ['“Como os clientes vão conhecer meu restaurante?”','“A plataforma oferece uma vitrine para os estabelecimentos. O plano é fortalecer a divulgação ao consumidor depois de formar uma base inicial de restaurantes parceiros. Posso explicar o estágio atual das ações de divulgação.”'],
 ['“E se eu não atingir R$ 2 mil?”','“Pelas condições atuais, depois dos três meses gratuitos, a mensalidade de R$ 50 só é cobrada quando o estabelecimento atinge pelo menos R$ 2.000 em vendas no mês. A taxa por item continua sendo calculada conforme os itens vendidos pela plataforma.”'],
+['“Tem fidelidade ou multa se eu quiser sair?”','“Não trabalhamos para prender o parceiro. Posso confirmar com o suporte os detalhes exatos de cancelamento, mas a ideia é você ficar porque está valendo a pena para o seu restaurante.”'],
+['“Não tenho tempo para cadastrar o cardápio todo.”','“Fica tranquilo! O seu trabalho é só confirmar o interesse. Depois disso, a nossa equipe de suporte entra em contato para te ajudar no cadastro, na configuração do cardápio e no início do uso.”'],
+['“Preciso de computador ou funciona no celular?”','“Você consegue acompanhar a operação de forma prática. Vou encaminhar seu contato ao suporte para te mostrar exatamente a melhor forma de usar no seu dia a dia, seja no celular ou no computador.”'],
+['“Estou na correria agora, manda no meu WhatsApp.”','“Com certeza, não quero atrapalhar seu movimento! Me passa seu WhatsApp que eu te envio um resumo bem curto das condições e combino um horário mais tranquilo para tirar suas dúvidas.”'],
 ['“Preciso decidir agora?”','“Não. Posso te apresentar como funciona, deixar as informações e combinar um momento para tirar dúvidas. O importante é você entender a proposta antes de decidir.”']
 ];
-document.getElementById('objectionList').innerHTML=objections.map((o,i)=>`<div class="objection"><button aria-expanded="false" onclick="this.parentElement.classList.toggle('open');this.setAttribute('aria-expanded',this.parentElement.classList.contains('open'))"><span>${o[0]}</span><span>＋</span></button><div class="answer">${o[1]}</div></div>`).join('');
+document.getElementById('objectionList').innerHTML=objections.map((o,i)=>`<div class="objection"><button aria-expanded="false" onclick="this.parentElement.classList.toggle('open');this.setAttribute('aria-expanded',this.parentElement.classList.contains('open'))"><span>${o[0]}</span><span>＋</span></button><div class="answer"><p style="margin:0 0 10px">${o[1]}</p><button class="ghost" style="padding:6px 11px;font-size:.78rem" onclick="copyText(objections[${i}][1])">📋 Copiar resposta</button></div></div>`).join('');
 const questions=[
 {q:'Qual é a proposta central do Fome Ninja?',a:['Substituir todos os aplicativos','Ser mais um canal digital para apresentar o estabelecimento e receber pedidos','Garantir um número mínimo de vendas'],c:1,e:'O posicionamento é ser mais um canal. Não prometa substituição ou volume garantido.'},
 {q:'Quais pedidos o painel do restaurante acompanha?',a:['Todos os pedidos de WhatsApp e outros aplicativos automaticamente','Os pedidos realizados pelo Fome Ninja','Qualquer pedido feito por telefone'],c:1,e:'Não prometa integração automática de canais externos.'},
@@ -581,6 +589,13 @@ function finishQuiz(){
  }else alert('Ainda não atingiu 80%. Revise as explicações exibidas e tente novamente.');
 }
 updateProgress();go('home');
+window.addEventListener('DOMContentLoaded',()=>{
+ const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg');
+ if(!lb||!lbImg)return;
+ document.querySelectorAll('.visual-guide img').forEach(img=>{img.title='Clique para ampliar';img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');});});
+ lb.addEventListener('click',()=>lb.classList.remove('open'));
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+});
 </script>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
