@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101010">
+<title>Academia Fome Ninja | Treinamento Comercial</title>
+<style>
+:root{--bg:#0b0c0e;--panel:#15171b;--panel2:#1d2025;--line:#2a2e35;--text:#f5f6f7;--muted:#aeb4bd;--orange:#ff7a18;--orange2:#ff9b45;--green:#55d69e;--radius:18px;--scale:1}
+*{box-sizing:border-box}html{scroll-behavior:smooth;font-size:calc(16px * var(--scale))}
+body{margin:0;background:radial-gradient(circle at 85% 0%,#2a170b 0,transparent 28rem),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+button,input{font:inherit}button{cursor:pointer}
+a{color:inherit}.shell{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+.sidebar{position:sticky;top:0;height:100vh;padding:24px 17px;background:#101114;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:22px;overflow:auto}
+.brand{display:flex;align-items:center;gap:12px;padding:4px 8px}.mark{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,var(--orange),#e94d0b);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 24px #ff741c35}.brand strong{display:block;letter-spacing:.04em}.brand small{color:var(--muted);font-size:.75rem}
+.progressbox{background:var(--panel);border:1px solid var(--line);padding:15px;border-radius:15px}.progressrow{display:flex;justify-content:space-between;font-size:.85rem;margin-bottom:9px}.track{height:8px;background:#30343b;border-radius:20px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--orange),var(--orange2));transition:width .3s}
+.navlabel{color:#777f89;text-transform:uppercase;font-size:.68rem;letter-spacing:.14em;padding:0 10px;font-weight:800}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c6cbd2;text-align:left;padding:11px 12px;border-radius:11px;display:flex;gap:10px;align-items:center;font-size:.9rem}.nav button:hover,.nav button.active{background:#292016;color:#fff}.nav button.active{box-shadow:inset 3px 0 var(--orange)}.nav .num{color:var(--orange);font-size:.75rem;font-weight:800;width:22px}
+.sidebarfoot{margin-top:auto;color:#777f89;font-size:.75rem;padding:8px}
+main{min-width:0;padding:28px clamp(18px,4vw,58px) 70px;max-width:1400px;width:100%;margin:auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:30px}.eyebrow{color:var(--orange2);font-size:.75rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}.top-actions{display:flex;gap:8px;flex-wrap:wrap}.ghost{border:1px solid var(--line);background:#17191d;color:var(--text);border-radius:11px;padding:9px 12px;font-size:.82rem}.ghost:hover{border-color:var(--orange)}
+.hero{border:1px solid #573019;background:linear-gradient(120deg,#24160e,#171719 65%,#21150e);border-radius:24px;padding:clamp(22px,4vw,42px);position:relative;overflow:hidden;margin-bottom:25px}.hero:after{content:"忍";position:absolute;right:5%;top:-38px;font-size:clamp(130px,22vw,270px);font-weight:900;color:#ff7a180c;pointer-events:none}.hero h1{font-size:clamp(2rem,5vw,3.8rem);line-height:1.05;max-width:760px;margin:10px 0 15px;letter-spacing:-.045em}.hero h1 span{color:var(--orange)}.hero p{max-width:680px;color:#c5c8cd;font-size:1.05rem;margin:0 0 23px}.btn{border:0;border-radius:12px;padding:12px 17px;background:linear-gradient(135deg,var(--orange),#f05c12);color:#17100b;font-weight:850;box-shadow:0 8px 24px #ff741c25}.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}.btn.secondary{background:#282c32;color:#fff;border:1px solid #414650;box-shadow:none}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px}.stat{background:var(--panel);border:1px solid var(--line);padding:17px;border-radius:15px}.stat b{display:block;font-size:1.45rem}.stat span{color:var(--muted);font-size:.8rem}
+.sectionhead{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:34px 0 14px}.sectionhead h2{font-size:1.5rem;margin:0;letter-spacing:-.03em}.sectionhead p{color:var(--muted);margin:3px 0 0;font-size:.88rem}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.module{background:linear-gradient(145deg,#191c21,#131519);border:1px solid var(--line);border-radius:17px;padding:18px;display:flex;gap:14px;transition:.2s}.module:hover{border-color:#8a4b23;transform:translateY(-2px)}.module .badgeicon{width:43px;height:43px;flex:0 0 43px;background:#302015;border-radius:13px;display:grid;place-items:center;font-size:1.2rem}.module h3{margin:0 0 5px;font-size:1rem}.module p{color:var(--muted);font-size:.83rem;margin:0 0 12px}.module button{border:0;background:none;color:var(--orange2);font-weight:800;padding:0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:clamp(17px,3vw,27px);margin:18px 0}.panel h2,.panel h3{margin-top:0}.muted{color:var(--muted)}.callout{border-left:3px solid var(--orange);background:#251a12;padding:13px 15px;border-radius:0 12px 12px 0;color:#e8d6c8;margin:16px 0}.good{border-left-color:var(--green);background:#12231d}
+.lesson{display:none;animation:fade .25s ease}.lesson.active{display:block}@keyframes fade{from{opacity:.3;transform:translateY(7px)}to{opacity:1;transform:none}}
+.lesson h1{font-size:clamp(1.8rem,4vw,2.7rem);line-height:1.12;letter-spacing:-.04em;margin:8px 0 12px}.lesson .lead{font-size:1.05rem;color:#c2c7ce;max-width:800px}.lesson h2{margin-top:28px}.lesson ul{padding-left:22px}.lesson li{margin:8px 0}.twocol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.mini{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}.mini h3{font-size:1rem;margin:0 0 7px}.mini p{margin:0;color:var(--muted);font-size:.9rem}
+.stepnav{display:flex;justify-content:space-between;gap:12px;margin-top:25px;padding-top:18px;border-top:1px solid var(--line)}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.field label{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:.9rem;margin-bottom:8px}.field output{color:var(--orange2)}input[type=range]{width:100%;accent-color:var(--orange)}.result{background:linear-gradient(130deg,#1c2a22,#151a19);border:1px solid #315342;border-radius:15px;padding:19px}.result strong{font-size:2rem;color:var(--green);display:block}.result small{color:#b8c8bf}.tablelike{display:grid;gap:8px;margin-top:13px}.tablelike div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #ffffff13;padding:7px 0}
+.objection{border:1px solid var(--line);border-radius:14px;margin:10px 0;overflow:hidden;background:#17191d}.objection button{width:100%;text-align:left;padding:15px;background:none;color:#fff;border:0;display:flex;justify-content:space-between;gap:12px;font-weight:750}.answer{display:none;padding:0 15px 16px;color:#c4c9d0}.objection.open .answer{display:block}
+.quizopt{display:block;border:1px solid var(--line);border-radius:12px;padding:12px;margin:9px 0;cursor:pointer}.quizopt:hover{border-color:var(--orange)}.quizopt input{accent-color:var(--orange);margin-right:8px}.feedback{padding:12px;border-radius:12px;margin-top:12px;display:none}.feedback.show{display:block}.feedback.ok{background:#12251d;color:#a9f0cf}.feedback.no{background:#2b1c15;color:#ffd0ad}
+.footer{border-top:1px solid var(--line);margin-top:45px;padding-top:20px;color:#828993;font-size:.8rem;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.mobilebar{display:none}
+@media(max-width:850px){.shell{display:block}.sidebar{position:relative;height:auto;padding:13px 15px;border-right:0;border-bottom:1px solid var(--line);gap:12px}.brand{padding:0}.progressbox{display:none}.navlabel,.sidebarfoot{display:none}.nav{display:flex;overflow:auto;padding-bottom:2px}.nav button{white-space:nowrap;padding:9px 11px;font-size:.82rem}.nav button.active{box-shadow:inset 0 -3px var(--orange)}main{padding:20px 16px 55px}.topbar{margin-bottom:18px}.cards{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat b{font-size:1.15rem}.stat span{font-size:.72rem}.hero{border-radius:19px}.twocol,.formgrid{grid-template-columns:1fr}}
+@media(max-width:480px){.topbar{align-items:flex-start;flex-direction:column}.top-actions{width:100%}.ghost{flex:1}.stats{grid-template-columns:repeat(3,1fr)}.stat b{font-size:1rem}.stat span{font-size:.67rem}.module{padding:15px}.stepnav button{flex:1}.sectionhead{align-items:flex-start;flex-direction:column}}
+
+.visual-guide{margin:22px 0;background:#111318;border:1px solid #3b3027;border-radius:18px;padding:14px;overflow:hidden}
+.visual-guide img{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #30251d}
+.visual-guide figcaption{color:#b9bec7;font-size:.82rem;margin:10px 3px 2px;line-height:1.5}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.role-card{background:#17191e;border:1px solid #343942;border-radius:15px;padding:17px}
+.role-card.sales{border-top:4px solid var(--orange)}
+.role-card.support{border-top:4px solid var(--green)}
+.role-card h3{margin:0 0 8px}
+.role-card p{margin:0;color:#c2c7cf}
+@media(max-width:600px){.role-grid{grid-template-columns:1fr}.visual-guide{padding:9px}}
+
+
+.course-unit{margin:22px 0;padding:20px;background:linear-gradient(145deg,#17191e,#111317);border:1px solid #343942;border-radius:17px}
+.course-unit h2{margin:0 0 12px;color:#fff;font-size:1.25rem}
+.course-unit h3{margin:18px 0 7px;color:#ffad68;font-size:1.02rem}
+.course-unit p,.course-unit li{color:#d5dae2;line-height:1.72}
+.course-unit li{margin:7px 0}
+.course-kicker{display:inline-block;padding:5px 10px;border-radius:99px;background:#382416;color:#ffb77c;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.course-example,.course-script{margin:13px 0;padding:15px;border-left:4px solid var(--orange);border-radius:0 12px 12px 0;background:#211910;color:#f4eee8;line-height:1.7}
+.course-script{border:1px solid #383d46;border-left:4px solid #ff9b45;background:#101216}
+.course-script small{display:block;color:#ffad68;text-transform:uppercase;letter-spacing:.08em;font-weight:800;margin-bottom:6px}
+.course-note{margin:14px 0;padding:14px 16px;border-radius:12px;background:#20252b;border:1px solid #3a414a;color:#e5e8ed;line-height:1.65}
+.course-note.warn{background:#2a1b11;border-color:#78401e}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.course-card{padding:15px;border-radius:13px;background:#202329;border:1px solid #353b44}
+.course-card h3{margin:0 0 6px;color:#ffad68}
+.course-card p{margin:0;font-size:.94rem}
+.course-table{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem}
+.course-table th,.course-table td{padding:10px 11px;text-align:left;border-bottom:1px solid #343942;color:#e0e3e8}
+.course-table th{background:#292016;color:#ffbf8a}
+.course-table tr:nth-child(even) td{background:#191c21}
+.course-step{display:grid;grid-template-columns:38px minmax(0,1fr);gap:11px;margin:13px 0;align-items:start}
+.course-step .stepnum{width:36px;height:36px;border-radius:11px;background:linear-gradient(135deg,#ff9b45,#ed5c10);color:#17100b;font-weight:900;display:grid;place-items:center}
+.course-step h3{margin:0 0 4px;color:#fff}
+.course-step p{margin:0}
+@media(max-width:650px){.course-unit{padding:15px;margin:17px 0}.course-grid{grid-template-columns:1fr}.course-table{font-size:.8rem}.course-table th,.course-table td{padding:8px 6px}}
+
+
+.nav button.done::after{content:"✓";margin-left:auto;color:var(--green);font-weight:900;font-size:.82rem}
+.visual-guide img{cursor:zoom-in;transition:transform .2s ease}
+.visual-guide img:hover{transform:scale(1.008)}
+.toast{position:fixed;bottom:24px;right:24px;background:#162920;border:1px solid var(--green);color:#d7fae8;padding:12px 16px;border-radius:12px;font-size:.88rem;font-weight:700;box-shadow:0 12px 32px #00000080;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .2s,transform .2s;z-index:1000}
+.toast.show{opacity:1;transform:translateY(0)}
+.lightbox{position:fixed;inset:0;background:#000000d9;display:none;place-items:center;padding:20px;z-index:1100;cursor:zoom-out}
+.lightbox.open{display:grid}
+.lightbox img{max-width:min(1200px,96vw);max-height:92vh;border-radius:14px;border:1px solid #3d3026;box-shadow:0 20px 60px #000}
+@media(max-width:850px){.progressbox{display:block;padding:10px 12px}.progressbox small{display:none}.progressrow{margin-bottom:6px;font-size:.8rem}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="sidebar">
+ <div class="brand"><div class="mark">🥷</div><div><strong>FOME NINJA</strong><small>ACADEMIA COMERCIAL</small></div></div>
+ <div class="progressbox"><div class="progressrow"><span>Seu treinamento</span><b id="progressText">0%</b></div><div class="track"><div class="fill" id="progressFill"></div></div><small class="muted" id="progressSub">Comece pelo primeiro módulo</small></div>
+ <div class="navlabel">Navegação</div>
+ <nav class="nav">
+  <button class="active" data-page="home">⌂ Início</button>
+  <button data-page="lesson1"><span class="num">01</span> O projeto</button>
+  <button data-page="lesson2"><span class="num">02</span> Para o restaurante</button>
+  <button data-page="lesson3"><span class="num">03</span> Custos e pagamentos</button>
+  <button data-page="simulator">▤ Simulador</button>
+  <button data-page="lesson4"><span class="num">04</span> Entregas e operação</button>
+  <button data-page="lesson5"><span class="num">05</span> Como vender</button>
+  <button data-page="negotiation"><span class="num">06</span> Negociação avançada</button>
+  <button data-page="objections">◇ Objeções</button>
+  <button data-page="followup"><span class="num">08</span> Acompanhamento e suporte</button>
+  <button data-page="quiz">✓ Desafio final</button>
+ </nav>
+ <div class="sidebarfoot">Material interno de capacitação • Fome Ninja</div>
+</aside>
+<main>
+ <div class="topbar"><div><div class="eyebrow">Treinamento do representante</div><div class="muted" style="font-size:.86rem">Entenda o problema. Apresente a solução. Encaminhe ao suporte.</div></div><div class="top-actions"><button class="ghost" id="fontDown">A− Texto</button><button class="ghost" id="fontUp">A+ Texto</button><button class="ghost" id="reset">Reiniciar progresso</button></div></div>
+
+ <section id="home" class="page">
+  <div class="hero"><div class="eyebrow">Bem-vindo à academia</div><h1>Venda com confiança.<br><span>Construa parcerias.</span></h1><p>Este treinamento foi criado para você conhecer o Fome Ninja, entender como ele pode ajudar um estabelecimento e aprender a apresentar a proposta com clareza e responsabilidade.</p><button class="btn" onclick="go('lesson1')">Começar treinamento →</button></div>
+  <div class="stats"><div class="stat"><b>8 módulos</b><span>Conheça o projeto</span></div><div class="stat"><b>1 simulador</b><span>Entenda os custos</span></div><div class="stat"><b>1 desafio</b><span>Teste seu preparo</span></div></div>
+  <div class="sectionhead"><div><h2>Trilha de aprendizagem</h2><p>Faça na ordem e avance no seu ritmo.</p></div></div>
+  <div class="cards">
+   <article class="module"><div class="badgeicon">🥷</div><div><h3>01 · Conhecendo o Fome Ninja</h3><p>O que é o projeto, que problema busca resolver e como explicar a proposta.</p><button onclick="go('lesson1')">Abrir aula →</button></div></article>
+   <article class="module"><div class="badgeicon">🏪</div><div><h3>02 · Benefícios para o restaurante</h3><p>Mais um canal de pedidos, autonomia e organização do atendimento.</p><button onclick="go('lesson2')">Abrir aula →</button></div></article>
+   <article class="module"><div class="badgeicon">💳</div><div><h3>03 · Custos e pagamentos</h3><p>Aprenda as regras comerciais e explique o split sem confusão.</p><button onclick="go('lesson3')">Abrir aula →</button></div></article>
+   <article class="module"><div class="badgeicon">🛵</div><div><h3>04 · Entregas e operação</h3><p>Entenda as opções de entrega e o fluxo geral do pedido.</p><button onclick="go('lesson4')">Abrir aula →</button></div></article>
+   <article class="module"><div class="badgeicon">🎯</div><div><h3>05 · Como vender</h3><p>Abordagem, diagnóstico, demonstração e próximos passos.</p><button onclick="go('lesson5')">Abrir aula →</button></div></article>
+   <article class="module"><div class="badgeicon">🤝</div><div><h3>06 · Negociação avançada</h3><p>Diagnóstico, proposta de valor, fechamento e acompanhamento comercial.</p><button onclick="go('negotiation')">Abrir aula →</button></div></article>
+   <article class="module"><div class="badgeicon">🗣️</div><div><h3>Objeções comuns</h3><p>Prepare-se para perguntas e dúvidas dos proprietários.</p><button onclick="go('objections')">Treinar respostas →</button></div></article>
+
+   <article class="module"><div class="badgeicon">📋</div><div><h3>08 · Acompanhamento e suporte</h3><p>Organize oportunidades, faça follow-up e encaminhe o restaurante para o suporte.</p><button onclick="go('followup')">Abrir aula →</button></div></article>
+  </div>
+  <div class="panel">
+   <h2>Seu papel é vender a solução — não dar treinamento técnico</h2>
+   <p>Você é responsável por abrir a conversa, entender as dificuldades do estabelecimento, apresentar os benefícios reais do Fome Ninja, explicar as condições comerciais e encaminhar o interessado para o cadastro.</p>
+   <div class="role-grid">
+    <div class="role-card sales"><h3>🎯 Representante comercial</h3><p>Prospecta, faz perguntas, apresenta a proposta, negocia com transparência, registra o interesse e encaminha o contato.</p></div>
+    <div class="role-card support"><h3>🛠️ Equipe de suporte</h3><p>Ajuda no cadastro, ativação, configuração, treinamento de uso do aplicativo/painel e dúvidas operacionais.</p></div>
+   </div>
+   <div class="callout good"><b>Frase para guardar:</b> “Eu apresento a solução e acompanho a parceria. Nossa equipe de suporte orienta você na configuração e no uso da plataforma.”</div>
+  </div>
+<figure class="visual-guide">
+<img loading="lazy" alt="Guia visual de vendas da Academia Fome Ninja para representantes de restaurantes" src="assets/guia-vendas.webp">
+<figcaption>Guia visual de apoio. Antes de repetir qualquer informação comercial, confira os detalhes escritos nesta Academia e confirme com a equipe se houver dúvida.</figcaption>
+</figure>
+  <div class="callout"><b>Regra de ouro:</b> não prometa aumento de vendas, quantidade de clientes ou lucro garantido. Apresente o que a plataforma oferece e deixe o comerciante avaliar se faz sentido para o negócio dele.</div>
+ </section>
+
+ <section id="lesson1" class="page lesson">
+  <div class="eyebrow">Módulo 01 · Fundamentos</div><h1>O que é o <span style="color:var(--orange)">Fome Ninja</span>?</h1><p class="lead">O Fome Ninja é uma plataforma de delivery que conecta consumidores a estabelecimentos e oferece um fluxo digital para realizar pedidos. A proposta é ser mais um canal de vendas para os negócios locais.</p>
+  <div class="panel"><h2>Como explicar em 20 segundos</h2><p>“O Fome Ninja é uma plataforma de delivery onde o cliente pode conhecer restaurantes, consultar o cardápio e fazer pedidos online. O estabelecimento recebe e acompanha os pedidos pelo painel, podendo trabalhar com entregadores próprios ou solicitar entregadores da rede Ninja.”</p><button class="btn secondary" onclick="copyText('O Fome Ninja é uma plataforma de delivery onde o cliente pode conhecer restaurantes, consultar o cardápio e fazer pedidos online. O estabelecimento recebe e acompanha os pedidos pelo painel, podendo trabalhar com entregadores próprios ou solicitar entregadores da rede Ninja.')">Copiar apresentação</button></div>
+  <h2>Qual problema queremos ajudar a resolver?</h2><div class="twocol"><div class="mini"><h3>📱 Pedido mais organizado</h3><p>O cliente faz o pedido pelo ambiente digital, e o restaurante pode acompanhar pelo painel próprio.</p></div><div class="mini"><h3>🧭 Mais um canal</h3><p>O estabelecimento ganha a possibilidade de estar presente em outra vitrine digital, além dos canais que já utiliza.</p></div><div class="mini"><h3>🛵 Opções de entrega</h3><p>O restaurante pode usar sua própria entrega ou solicitar a rede de entregadores Ninja.</p></div><div class="mini"><h3>🤝 Parceria local</h3><p>O projeto busca construir uma rede de estabelecimentos e consumidores na região.</p></div></div>
+  <div class="callout"><b>Não diga:</b> “Vamos substituir o iFood” ou “vamos garantir mais pedidos”.<br><b>Prefira:</b> “A ideia é oferecer mais um canal para o seu restaurante alcançar clientes e receber pedidos.”</div>
+  
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Fundamentos</span><h2>Entenda o produto antes de tentar vendê-lo</h2>
+<p>O Fome Ninja é uma plataforma digital de delivery que conecta consumidores a estabelecimentos. O consumidor encontra o restaurante, consulta os produtos disponíveis e faz o pedido pela plataforma. O estabelecimento acompanha os pedidos recebidos pelo Fome Ninja em seu ambiente próprio de gestão e organiza o preparo e a entrega.</p>
+<p>Na conversa comercial, pense em três participantes: o consumidor, que quer encontrar e pedir; o restaurante, que apresenta os produtos e atende; e a plataforma, que oferece o ambiente digital e o fluxo para que esse pedido aconteça.</p>
+<h3>A jornada básica de um pedido</h3>
+<div class="course-step"><div class="stepnum">1</div><div><h3>Descoberta</h3><p>O cliente acessa a plataforma e encontra os estabelecimentos disponíveis.</p></div></div>
+<div class="course-step"><div class="stepnum">2</div><div><h3>Escolha</h3><p>Consulta o cardápio, compara opções e seleciona os produtos que deseja pedir.</p></div></div>
+<div class="course-step"><div class="stepnum">3</div><div><h3>Envio do pedido</h3><p>O pedido é realizado dentro do fluxo digital do Fome Ninja.</p></div></div>
+<div class="course-step"><div class="stepnum">4</div><div><h3>Atendimento do restaurante</h3><p>O estabelecimento acompanha o pedido recebido pela plataforma e organiza o preparo.</p></div></div>
+<div class="course-step"><div class="stepnum">5</div><div><h3>Entrega</h3><p>O restaurante pode utilizar sua própria equipe ou solicitar a rede Ninja, conforme cobertura e disponibilidade.</p></div></div>
+<div class="course-note"><b>Limite importante:</b> o painel acompanha os pedidos feitos pelo Fome Ninja. Não prometa que pedidos de WhatsApp, telefone ou outros aplicativos serão importados automaticamente.</div></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Proposta de valor</span><h2>Os problemas que a plataforma busca ajudar a resolver</h2>
+<h3>1. Mais um canal digital</h3><p>Um estabelecimento pode depender de indicações, redes sociais, telefone e aplicativos. O Fome Ninja oferece outra vitrine digital para apresentar o cardápio e receber pedidos feitos dentro da plataforma. Isso não significa que a plataforma já tenha um público de tamanho específico nem garante novos pedidos. A divulgação, a presença de consumidores, o cardápio, a localização, os preços e o atendimento influenciam os resultados.</p>
+<div class="course-example"><b>Como explicar:</b> “A proposta não é fazer você abandonar o canal que já funciona. É oferecer mais uma vitrine digital para o cliente conhecer seus produtos e fazer pedidos.”</div>
+<h3>2. Pedidos em um fluxo próprio</h3><p>Quando um cliente pede pelo Fome Ninja, o estabelecimento acompanha essa solicitação no ambiente da plataforma. Isso ajuda a organizar o fluxo dos pedidos que chegam por esse canal. Não diga que todos os pedidos do negócio ficarão reunidos em um só lugar se isso não estiver integrado.</p>
+<h3>3. Escolha sobre a entrega</h3><p>O restaurante pode continuar com os entregadores próprios. A rede Ninja pode ser uma alternativa adicional quando houver cobertura e disponibilidade. Não prometa atendimento em qualquer bairro ou horário sem confirmação.</p>
+<h3>4. Construção de uma rede local</h3><p>O projeto busca aproximar estabelecimentos e consumidores da região. Explique que a rede está sendo construída. Não invente quantidade de usuários, alcance de divulgação ou volume de vendas.</p></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Posicionamento</span><h2>Como apresentar o Fome Ninja em diferentes tempos</h2>
+<div class="course-script"><small>Em 15 segundos</small>“O Fome Ninja é uma plataforma de delivery que oferece mais um canal digital para o cliente conhecer seu cardápio e fazer pedidos. O restaurante acompanha os pedidos da plataforma e pode trabalhar com entrega própria ou avaliar a rede Ninja, conforme disponibilidade.”</div>
+<div class="course-script"><small>Em 40 segundos</small>“A ideia do Fome Ninja é conectar consumidores e estabelecimentos da região por meio de uma plataforma digital. O cliente encontra o restaurante, consulta os produtos e faz o pedido online. O estabelecimento acompanha esses pedidos no seu ambiente próprio e mantém a opção de usar seus entregadores ou solicitar a rede Ninja, conforme a disponibilidade. Queremos apresentar uma alternativa complementar aos canais que você já utiliza.”</div>
+<h3>O que nunca deve entrar na sua apresentação</h3><ul><li>“Vamos substituir o iFood.”</li><li>“Você vai vender mais com certeza.”</li><li>“Todos os pedidos de todos os canais vão aparecer juntos.”</li><li>“Sempre haverá entregador disponível.”</li><li>“Não existe nenhuma outra tarifa ou custo.”</li></ul>
+<div class="course-note"><b>Regra de ouro:</b> venda o que existe hoje. Se uma função ainda depende de confirmação, diga que vai verificar com a equipe.</div></div>
+
+  <div class="stepnav"><span></span><button class="btn" onclick="complete('lesson1','lesson2')">Concluir aula →</button></div>
+ </section>
+
+ <section id="lesson2" class="page lesson">
+  <div class="eyebrow">Módulo 02 · Valor para o parceiro</div><h1>O que o restaurante ganha?</h1><p class="lead">Não venda apenas funcionalidades. Descubra o que é importante para aquele estabelecimento e conecte isso aos recursos disponíveis.</p>
+  <div class="panel"><h2>Benefícios que você pode apresentar</h2><ul><li><b>Vitrine digital:</b> o estabelecimento pode exibir seus produtos e cardápio na plataforma.</li><li><b>Pedidos online:</b> o consumidor escolhe itens e envia o pedido digitalmente.</li><li><b>Painel do restaurante:</b> o estabelecimento recebe e acompanha os pedidos pelo aplicativo/painel próprio.</li><li><b>Flexibilidade de entrega:</b> pode trabalhar com entregadores próprios ou solicitar entregadores Ninja.</li><li><b>Mais um canal de vendas:</b> o Fome Ninja pode complementar os canais que o restaurante já utiliza.</li></ul></div>
+  <h2>Faça perguntas antes de apresentar</h2><div class="twocol"><div class="mini"><h3>“Como chegam os pedidos hoje?”</h3><p>Entenda se usa telefone, WhatsApp, marketplace ou sistema próprio.</p></div><div class="mini"><h3>“Como vocês organizam as entregas?”</h3><p>Descubra se tem entregadores próprios ou precisa de apoio.</p></div><div class="mini"><h3>“O que mais dificulta a operação?”</h3><p>Ouça antes de tentar oferecer uma solução.</p></div><div class="mini"><h3>“O que gostaria de melhorar?”</h3><p>Conecte a resposta a um benefício verdadeiro da plataforma.</p></div></div>
+  <div class="callout good"><b>Dica de venda:</b> fale menos nos primeiros minutos e escute mais. Um bom vendedor entende a operação antes de apresentar a solução.</div>
+  
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Diagnóstico</span><h2>Benefício não é uma lista de funcionalidades</h2>
+<p>Um recurso só ganha valor comercial quando responde a algo importante para o estabelecimento. Por isso, dois restaurantes podem ouvir a mesma apresentação e se interessar por motivos diferentes. O representante precisa descobrir o contexto antes de escolher o que demonstrar.</p>
+<h3>As cinco perguntas que revelam o cenário</h3>
+<ol><li><b>“Como funciona o delivery de vocês hoje?”</b> Entenda o modelo geral.</li><li><b>“Por onde os pedidos costumam chegar?”</b> Descubra os canais utilizados.</li><li><b>“Quem acompanha os pedidos durante o movimento?”</b> Entenda a divisão de tarefas.</li><li><b>“Qual parte dessa rotina dá mais trabalho?”</b> Identifique uma possível dificuldade.</li><li><b>“Vocês teriam interesse em avaliar outro canal digital?”</b> Descubra se existe abertura.</li></ol>
+<div class="course-note">Não faça todas as perguntas como um interrogatório. Converse naturalmente, escolha as mais relevantes e escute a resposta inteira.</div>
+<h3>Pratique a escuta ativa</h3><p>Depois de ouvir, resuma o que entendeu: “Então, hoje vocês recebem muitos pedidos pelo WhatsApp e querem avaliar outra vitrine, mas preferem continuar com os entregadores próprios. Entendi certo?” Essa confirmação evita apresentar uma solução que não tem relação com o que o proprietário precisa.</p></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Conexão</span><h2>Conecte a necessidade ao benefício adequado</h2>
+<table class="course-table"><thead><tr><th>O que o dono conta</th><th>O que você pode explorar</th><th>O que não prometer</th></tr></thead><tbody>
+<tr><td>Quer outro canal digital.</td><td>Apresentar a vitrine e o cardápio dentro do Fome Ninja.</td><td>Volume garantido de clientes.</td></tr>
+<tr><td>Quer acompanhar pedidos online.</td><td>Mostrar o fluxo dos pedidos feitos pela plataforma.</td><td>Importação automática de WhatsApp e concorrentes.</td></tr>
+<tr><td>Já tem entregadores.</td><td>Explicar que pode manter a equipe própria.</td><td>Que a rede Ninja substituirá ou complementará sempre.</td></tr>
+<tr><td>Precisa de apoio logístico.</td><td>Verificar se a rede Ninja atende a região e o horário.</td><td>Disponibilidade universal ou prazo fixo.</td></tr>
+<tr><td>Tem receio de tecnologia.</td><td>Explicar que o suporte orienta cadastro e uso.</td><td>Que o restaurante não terá nenhuma tarefa.</td></tr></tbody></table>
+<div class="course-example"><b>Exemplo de conversa:</b> “Você comentou que já tem uma equipe de entrega e que o interesse seria aparecer em mais um canal. Então, talvez o ponto mais importante seja conhecer a vitrine e o fluxo de pedidos. Faz sentido olhar essa parte primeiro?”</div></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Perfis de negócio</span><h2>Adapte a apresentação sem estereotipar</h2>
+<div class="course-grid"><div class="course-card"><h3>Lanchonete</h3><p>Pergunte como organiza pedidos rápidos e horários de maior movimento. Não presuma que tenha problemas de atendimento.</p></div><div class="course-card"><h3>Pizzaria</h3><p>Pergunte como recebe pedidos e organiza a entrega. Descubra se o interesse é canal digital, logística ou ambos.</p></div><div class="course-card"><h3>Hamburgueria</h3><p>Entenda como apresenta opções, adicionais e combos. Mostre a vitrine digital se isso fizer sentido.</p></div><div class="course-card"><h3>Açaíteria</h3><p>Pergunte como organiza tamanhos, complementos e disponibilidade dos produtos. Deixe configurações detalhadas para o suporte.</p></div></div>
+<p>O tipo de estabelecimento ajuda a preparar perguntas, mas nunca substitui ouvir o responsável. Não presuma faturamento, margem, quantidade de pedidos ou dificuldade operacional.</p></div>
+
+  <div class="stepnav"><button class="ghost" onclick="go('lesson1')">← Anterior</button><button class="btn" onclick="complete('lesson2','lesson3')">Concluir aula →</button></div>
+ </section>
+
+ <section id="lesson3" class="page lesson">
+  <div class="eyebrow">Módulo 03 · Transparência comercial</div><h1>Custos, mensalidade e pagamentos</h1><p class="lead">Você precisa explicar as regras com segurança. Se não souber uma resposta, não invente: anote a dúvida e confirme com a equipe.</p>
+  <div class="twocol">
+   <div class="mini"><h3>🎁 3 meses gratuitos</h3><p>O restaurante tem um período inicial de três meses sem cobrança de mensalidade.</p></div>
+   <div class="mini"><h3>📅 Mensalidade de R$ 50</h3><p>Após o período gratuito, a mensalidade é cobrada somente se o restaurante atingir pelo menos R$ 2.000 em vendas no mês.</p></div>
+   <div class="mini"><h3>🧾 R$ 1 por item</h3><p>Para cada item com preço de até R$ 10, a taxa é de R$ 1.</p></div>
+   <div class="mini"><h3>🧾 R$ 2 por item</h3><p>Para cada item com preço acima de R$ 10, a taxa é de R$ 2.</p></div>
+  </div>
+  <div class="panel"><h2>Como explicar o split?</h2><p>O split é a divisão do pagamento entre os participantes da transação, conforme a configuração do pedido. A proposta é que cada parte receba sua parcela correspondente, sem o representante precisar recolher ou repartir dinheiro manualmente.</p><div class="callout">Explique que o pagamento é dividido automaticamente conforme as regras da operação. Não afirme que o Fome Ninja nunca movimenta valores ou que não existem tarifas de processamento: taxas do meio de pagamento e prazos de recebimento devem ser confirmados antes de informar números.</div></div>
+  <h2>Exemplo de explicação ao comerciante</h2><div class="panel"><p>“Você tem três meses gratuitos. Depois, a mensalidade de R$ 50 só se aplica se o restaurante alcançar pelo menos R$ 2 mil em vendas no mês. Além disso, existe uma taxa por item: R$ 1 para itens de até R$ 10 e R$ 2 para itens acima de R$ 10. Posso mostrar uma simulação com os números do seu estabelecimento.”</p><button class="btn secondary" onclick="copyText('Você tem três meses gratuitos. Depois, a mensalidade de R$ 50 só se aplica se o restaurante alcançar pelo menos R$ 2 mil em vendas no mês. Além disso, existe uma taxa por item: R$ 1 para itens de até R$ 10 e R$ 2 para itens acima de R$ 10. Posso mostrar uma simulação com os números do seu estabelecimento.')">Copiar explicação</button></div>
+  
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Regras comerciais</span><h2>Memorize as condições sem misturar cobranças</h2>
+<table class="course-table"><thead><tr><th>Condição</th><th>Regra informada</th></tr></thead><tbody><tr><td>Período inicial</td><td>3 meses gratuitos.</td></tr><tr><td>Mensalidade</td><td>R$ 50 após o período gratuito, somente nos meses em que as vendas atingirem pelo menos R$ 2.000.</td></tr><tr><td>Item de até R$ 10</td><td>R$ 1 por item.</td></tr><tr><td>Item acima de R$ 10</td><td>R$ 2 por item.</td></tr></tbody></table>
+<div class="course-note warn"><b>Atenção:</b> o período gratuito informado se refere à mensalidade. Não prometa que a taxa por item ou as tarifas do meio de pagamento também serão zeradas, a menos que exista uma condição oficial específica.</div>
+<h3>Exemplo de cálculo por pedido</h3><p>Imagine um pedido com dois itens de R$ 8, um item de R$ 10 e dois itens de R$ 12. Os dois itens de R$ 8 geram R$ 2 no total; o item de R$ 10 gera R$ 1; os dois itens de R$ 12 geram R$ 4. A taxa total ilustrativa desse pedido é R$ 7.</p>
+<p>Perceba que a taxa é por unidade do item, não por pedido inteiro. Em um pedido com preços diferentes, calcule cada item separadamente.</p></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Mensalidade</span><h2>Explique a regra dos R$ 2.000 corretamente</h2>
+<p>Depois dos três meses gratuitos, a mensalidade de R$ 50 é aplicada somente quando as vendas do mês atingem pelo menos R$ 2.000. Se as vendas forem R$ 1.800, o limite não foi atingido e a mensalidade não é aplicada naquele mês. Se forem R$ 2.000 ou R$ 2.400, o limite foi atingido e a mensalidade é aplicada.</p>
+<p>Essa mensalidade é uma cobrança diferente da taxa por item. Portanto, não diga que o restaurante “não paga nada” quando não atinge R$ 2.000: a regra da mensalidade não elimina automaticamente as demais cobranças.</p>
+<div class="course-note warn">Se perguntarem como são contabilizados cancelamentos, descontos, estornos, combos, adicionais ou o valor exato das vendas para o limite, não improvise. Registre a pergunta e confirme a regra operacional vigente com a equipe.</div></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Pagamentos</span><h2>Como explicar o split de pagamentos</h2>
+<p>Split é a divisão automática de um pagamento entre participantes, conforme as regras configuradas para aquela transação. A explicação comercial deve ser simples: o sistema realiza a divisão prevista, em vez de depender de o representante receber o dinheiro e repartir manualmente.</p>
+<div class="course-script"><small>Explicação recomendada</small>“O pagamento utiliza uma divisão automática entre os participantes, conforme as regras configuradas na transação. Sobre prazos de recebimento e tarifas de Pix ou cartão, prefiro confirmar os dados atualizados para não te passar uma informação errada.”</div>
+<h3>Não confunda estes quatro assuntos</h3><ul><li><b>Taxa por item:</b> cobrança da plataforma conforme o preço de cada item.</li><li><b>Mensalidade:</b> R$ 50 sob a condição de vendas mensais de pelo menos R$ 2.000, depois do período gratuito.</li><li><b>Tarifa do meio de pagamento:</b> custo que depende das regras do provedor e da modalidade.</li><li><b>Prazo de recebimento:</b> depende das regras aplicáveis ao meio de pagamento e à transação.</li></ul>
+<p>Não diga que o Pix é sempre gratuito, que o cartão cai imediatamente, que não existe tarifa bancária ou que o dinheiro nunca passa pelo fluxo financeiro da plataforma sem ter confirmação oficial.</p></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Conversa de preço</span><h2>Como responder sem esconder custos</h2>
+<div class="course-script"><small>Quando o proprietário pergunta “quanto custa?”</small>“São três pontos diferentes: existe um período inicial de três meses gratuitos; depois, a mensalidade é de R$ 50 somente nos meses em que as vendas atingirem pelo menos R$ 2 mil; e a taxa por item é de R$ 1 para itens de até R$ 10 e R$ 2 para itens acima de R$ 10. Também podemos confirmar separadamente as tarifas do meio de pagamento.”</div>
+<div class="course-script"><small>Quando pergunta “vai compensar?”</small>“Isso depende do preço dos produtos, da quantidade de itens e do volume de pedidos. Posso fazer uma simulação com os números do seu cardápio para você avaliar, sem prometer um resultado de vendas.”</div>
+<p>Não ofereça descontos, isenções ou condições especiais sem autorização. Se surgir uma exceção, registre e leve à equipe responsável.</p></div>
+
+  <div class="stepnav"><button class="ghost" onclick="go('lesson2')">← Anterior</button><button class="btn" onclick="complete('lesson3','simulator')">Concluir aula →</button></div>
+ </section>
+
+ <section id="simulator" class="page lesson">
+  <div class="eyebrow">Ferramenta prática · Simulação</div><h1>Vamos calcular um cenário</h1><p class="lead">Use estimativas do restaurante para demonstrar como a taxa por item pode funcionar. Os resultados são uma simulação de cobrança da plataforma, não uma previsão de lucro.</p>
+  <div class="panel">
+   <div class="formgrid">
+    <div class="field"><label>Vendas mensais estimadas <output id="salesOut">R$ 6.000</output></label><input id="sales" type="range" min="0" max="30000" step="250" value="6000"></div>
+    <div class="field"><label>Pedidos por mês <output id="ordersOut">300</output></label><input id="orders" type="range" min="10" max="1000" step="10" value="300"></div>
+    <div class="field"><label>Itens por pedido <output id="itemsOut">2</output></label><input id="items" type="range" min="1" max="6" step="1" value="2"></div>
+    <div class="field"><label>Preço médio por item <output id="priceOut">R$ 18,00</output></label><input id="price" type="range" min="5" max="50" step="1" value="18"></div>
+   </div>
+   <div class="callout">Para simplificar, o simulador considera que todos os itens têm o mesmo preço médio. Na prática, itens com preços diferentes podem gerar taxas diferentes. Use os dados reais do cardápio para uma conta precisa.</div>
+   <div class="result"><small>Estimativa de taxas por item no mês</small><strong id="feeTotal">R$ 1.200,00</strong><small id="feeRule">R$ 2 por item × quantidade estimada</small><div class="tablelike"><div><span>Quantidade estimada de itens</span><b id="qty">600</b></div><div><span>Taxa por item aplicada</span><b id="unitFee">R$ 2,00</b></div><div><span>Mensalidade após os 3 meses gratuitos*</span><b id="monthlyFee">R$ 50,00</b></div><div><span>Total estimado com mensalidade*</span><b id="grandTotal">R$ 1.250,00</b></div></div></div>
+   <p class="muted" style="font-size:.78rem;margin-bottom:0">*A mensalidade de R$ 50 só se aplica após os três meses gratuitos e quando as vendas mensais atingirem pelo menos R$ 2.000. Não inclui tarifas de processamento, entrega, impostos ou outros custos do negócio.</p>
+  </div>
+  <div class="stepnav"><button class="ghost" onclick="go('lesson3')">← Aula anterior</button><button class="btn" onclick="complete('simulator','lesson4')">Entendi a simulação →</button></div>
+ </section>
+
+ <section id="lesson4" class="page lesson">
+  <div class="eyebrow">Módulo 04 · Operação</div><h1>Como funcionam pedidos e entregas?</h1><p class="lead">O representante não precisa conhecer detalhes técnicos. Precisa entender a jornada para explicar o que acontece em cada etapa.</p>
+  <div class="panel"><h2>Fluxo geral do pedido</h2><div class="twocol"><div class="mini"><h3>01 · Cliente escolhe</h3><p>Entra na plataforma, encontra o estabelecimento, consulta o cardápio e monta o pedido.</p></div><div class="mini"><h3>02 · Restaurante recebe</h3><p>O pedido chega ao ambiente de gestão do restaurante, que acompanha e prepara a solicitação.</p></div><div class="mini"><h3>03 · Entrega é organizada</h3><p>O restaurante pode utilizar sua própria equipe ou solicitar um entregador Ninja.</p></div><div class="mini"><h3>04 · Pedido é entregue</h3><p>O pedido segue para o cliente conforme o fluxo de entrega da plataforma.</p></div></div></div>
+  <h2>Como responder sobre entregadores</h2><p>“Você não é obrigado a utilizar a rede de entregadores Ninja. Se já tem entregadores próprios, pode continuar trabalhando com eles. Se precisar, também pode solicitar entregadores da nossa rede, conforme disponibilidade e cobertura.”</p>
+  <div class="callout">Não prometa disponibilidade imediata de entregadores em qualquer bairro ou horário. Confirme a cobertura e as condições operacionais com a equipe.</div>
+  
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Fluxo operacional</span><h2>Saiba narrar a operação sem virar suporte técnico</h2>
+<p>O consumidor encontra o estabelecimento, consulta o cardápio e envia um pedido. O restaurante acompanha o pedido feito pelo Fome Ninja, confere as informações, organiza o preparo e encaminha a entrega conforme seu modelo operacional.</p>
+<p>O representante deve conhecer essa jornada em nível comercial. Não precisa ensinar cadastro de produtos, configuração de adicionais, permissões, status de pedido, impressoras ou resolução de erros. Essas atividades são responsabilidade do suporte.</p>
+<h3>O que pode influenciar a experiência?</h3><ul><li>Cardápio atualizado e descrições claras.</li><li>Disponibilidade real dos produtos.</li><li>Tempo de preparo informado pelo estabelecimento.</li><li>Organização da equipe durante os horários de pico.</li><li>Distância, região atendida e logística disponível.</li></ul>
+<p>Não prometa prazos de preparo ou entrega sem confirmação do estabelecimento e da equipe responsável.</p></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Opções de entrega</span><h2>Entenda os três cenários mais comuns</h2>
+<div class="course-grid"><div class="course-card"><h3>Equipe própria</h3><p>O restaurante continua usando seus entregadores e organizando a própria logística.</p></div><div class="course-card"><h3>Rede Ninja</h3><p>O restaurante pode solicitar a rede Ninja conforme cobertura, disponibilidade e regras operacionais.</p></div><div class="course-card"><h3>Decisão caso a caso</h3><p>O estabelecimento avalia a opção que faz sentido, respeitando as condições disponíveis.</p></div><div class="course-card"><h3>Dúvida sobre cobertura</h3><p>O representante registra bairro e horário e confirma com a equipe antes de responder.</p></div></div>
+<h3>Perguntas de diagnóstico logístico</h3><ol><li>“Vocês trabalham com entregadores próprios?”</li><li>“Quais regiões costumam atender?”</li><li>“Existem horários em que precisam de apoio?”</li><li>“Gostariam de manter a equipe atual e avaliar uma alternativa quando necessário?”</li></ol>
+<div class="course-note warn"><b>Não prometa:</b> entregador sempre disponível, atendimento em qualquer bairro, prazo fixo ou preço de entrega não confirmado.</div></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Limites e encaminhamento</span><h2>Como agir quando não souber a resposta</h2>
+<div class="course-script"><small>Resposta profissional</small>“Não quero te passar uma informação incompleta. Vou registrar sua dúvida e confirmar com a equipe antes de te responder.”</div>
+<p>Registre a pergunta como foi feita, o bairro ou horário se forem relevantes e o nome do estabelecimento. Não invente uma resposta provisória para tentar fechar a venda.</p>
+<div class="course-example"><b>Estudo de caso:</b> o proprietário pergunta se haverá entregador às 22h de sexta-feira em determinado bairro. A resposta correta não é “sim, temos”. Registre o local e o horário e confirme a disponibilidade com a equipe responsável.</div></div>
+
+  <div class="stepnav"><button class="ghost" onclick="go('simulator')">← Anterior</button><button class="btn" onclick="complete('lesson4','lesson5')">Concluir aula →</button></div>
+ </section>
+
+ <section id="lesson5" class="page lesson">
+  <div class="eyebrow">Módulo 05 · Campo de vendas</div><h1>Como conduzir uma boa conversa</h1><p class="lead">A melhor apresentação não é a mais longa. É aquela que mostra ao proprietário por que vale a pena conhecer a solução.</p>
+  <div class="panel"><h2>Roteiro simples de visita</h2><ol><li><b>Peça licença:</b> “Boa tarde! Você é responsável pela parte de delivery? Gostaria de apresentar uma plataforma local que pode funcionar como mais um canal de pedidos para o estabelecimento.”</li><li><b>Entenda a operação:</b> pergunte como recebe pedidos e organiza as entregas.</li><li><b>Apresente o que importa:</b> escolha dois ou três benefícios ligados ao que o proprietário contou.</li><li><b>Mostre o funcionamento:</b> apresente a página do cliente e explique o aplicativo/painel do restaurante quando disponível.</li><li><b>Explique os custos:</b> seja transparente sobre taxa por item, período gratuito e mensalidade condicional.</li><li><b>Combine o próximo passo:</b> ofereça fazer o cadastro ou marcar um momento para demonstrar melhor.</li></ol></div>
+<figure class="visual-guide">
+<img loading="lazy" alt="Infográfico da jornada de vendas Fome Ninja: identificar problemas, perguntar, apresentar a solução, demonstrar valor, lidar com objeções e fechar parceria" src="assets/jornada-vendas.webp">
+<figcaption>Mapa visual da conversa comercial. Use como lembrete das etapas; as regras oficiais e os valores válidos são os descritos nas aulas deste treinamento.</figcaption>
+</figure>
+  <h2>Apresentação curta para iniciar</h2><div class="panel"><p>“Olá, tudo bem? Meu nome é [seu nome] e faço parte da equipe do Fome Ninja. Estamos construindo uma plataforma de delivery para conectar os consumidores aos estabelecimentos da região. A ideia é oferecer ao seu restaurante mais um canal para receber pedidos, com opção de trabalhar com seus próprios entregadores ou com a nossa rede. Posso te mostrar rapidamente como funciona e explicar as condições para os parceiros?”</p><button class="btn secondary" onclick="copyText('Olá, tudo bem? Meu nome é [seu nome] e faço parte da equipe do Fome Ninja. Estamos construindo uma plataforma de delivery para conectar os consumidores aos estabelecimentos da região. A ideia é oferecer ao seu restaurante mais um canal para receber pedidos, com opção de trabalhar com seus próprios entregadores ou com a nossa rede. Posso te mostrar rapidamente como funciona e explicar as condições para os parceiros?')">Copiar abordagem</button></div>
+  <h2>Checklist antes de sair para visitar</h2><ul><li>Consigo explicar o Fome Ninja em 20 segundos?</li><li>Sei explicar as taxas e a mensalidade sem hesitar?</li><li>Consigo mostrar a página pública?</li><li>Sei quais recursos do app do restaurante estão disponíveis?</li><li>Sei quem contatar quando surgir uma dúvida que não consigo responder?</li></ul>
+  <div class="callout"><b>Depois que o restaurante demonstrar interesse:</b> confirme os dados básicos e o melhor contato, explique que o suporte dará continuidade ao cadastro e combine quando a equipe poderá falar com o responsável. Não deixe o proprietário sem saber qual será o próximo passo.</div>
+  <div class="callout good"><b>Postura profissional:</b> nunca fale mal de concorrentes. Mostre a proposta do Fome Ninja, faça perguntas e deixe o comerciante comparar com a realidade do próprio negócio.</div>
+  
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Preparação comercial</span><h2>Prepare a visita antes de chegar</h2>
+<p>Uma boa visita começa antes da conversa. Observe informações públicas do estabelecimento: tipo de produto, cardápio divulgado, canais de contato e horário de funcionamento. Use isso para preparar perguntas, não para presumir como a operação funciona.</p>
+<h3>Checklist de preparação</h3><ul><li>Confirme o nome correto do estabelecimento.</li><li>Identifique quem provavelmente decide sobre delivery e parcerias.</li><li>Escolha um horário que não atrapalhe o atendimento.</li><li>Tenha o link público e a apresentação comercial aprovados.</li><li>Saiba explicar as condições comerciais sem consultar anotações a cada frase.</li><li>Tenha o contato do suporte para dúvidas técnicas e operacionais.</li><li>Defina o objetivo da visita: apresentar, diagnosticar, agendar ou avançar.</li></ul></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Abordagem</span><h2>Como iniciar uma conversa com respeito</h2>
+<div class="course-script"><small>Abordagem presencial</small>“Boa tarde! Meu nome é [nome] e faço parte da equipe do Fome Ninja. Estamos apresentando uma plataforma de delivery para os estabelecimentos da região. Quem cuida dessa parte por aqui? Gostaria de explicar a proposta em poucos minutos, no melhor momento para vocês.”</div>
+<div class="course-script"><small>Primeira mensagem</small>“Olá, tudo bem? Meu nome é [nome] e faço parte da equipe do Fome Ninja. Estamos apresentando uma plataforma de delivery que pode funcionar como mais um canal de pedidos para estabelecimentos da região. Posso enviar uma apresentação rápida para você conhecer a proposta?”</div>
+<p>Se o responsável estiver ocupado, peça um horário melhor. Se não for a pessoa certa, pergunte quem pode avaliar. Se não houver interesse, agradeça e respeite a decisão.</p>
+<h3>Erros que prejudicam a abordagem</h3><ul><li>Falar mal de concorrentes.</li><li>Insistir quando o proprietário está atendendo.</li><li>Enviar um texto enorme sem perguntar se pode apresentar.</li><li>Prometer aumento de vendas ou lucro.</li><li>Fingir que conhece a operação antes de perguntar.</li></ul></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Estrutura da visita</span><h2>Conduza a conversa em seis etapas</h2>
+<div class="course-step"><div class="stepnum">1</div><div><h3>Permissão</h3><p>Apresente-se e confirme se pode conversar com o responsável.</p></div></div>
+<div class="course-step"><div class="stepnum">2</div><div><h3>Diagnóstico</h3><p>Pergunte como chegam os pedidos, como funciona a entrega e o que o estabelecimento gostaria de melhorar.</p></div></div>
+<div class="course-step"><div class="stepnum">3</div><div><h3>Confirmação</h3><p>Resuma o que ouviu e confirme se entendeu corretamente.</p></div></div>
+<div class="course-step"><div class="stepnum">4</div><div><h3>Apresentação</h3><p>Mostre apenas os recursos que se conectam à necessidade identificada.</p></div></div>
+<div class="course-step"><div class="stepnum">5</div><div><h3>Condições</h3><p>Explique o período inicial, a mensalidade condicional, a taxa por item e os pontos de pagamento que precisam ser confirmados.</p></div></div>
+<div class="course-step"><div class="stepnum">6</div><div><h3>Próximo passo</h3><p>Responda às dúvidas, registre pendências e combine uma ação clara, sem pressionar.</p></div></div></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Demonstração</span><h2>Mostre o suficiente para despertar entendimento</h2>
+<p>Na conversa comercial, o objetivo da demonstração é fazer o proprietário compreender a experiência do cliente e a proposta geral. Mostre como a pessoa encontra o estabelecimento, consulta o cardápio e realiza um pedido. Quando houver telas aprovadas do ambiente do restaurante, apresente como o estabelecimento acompanha os pedidos da plataforma.</p>
+<p>Não transforme a visita em uma aula de configuração. Cadastro de produtos, categorias, adicionais, horários, usuários, impressão e solução de problemas devem ser orientados pelo suporte.</p>
+<div class="course-script"><small>Transição para o suporte</small>“Se fizer sentido avançar, nossa equipe de suporte acompanha o cadastro, a configuração e ensina a utilização. Minha função nesta etapa é apresentar a solução, entender seu negócio e acompanhar a parceria comercial.”</div></div>
+<div class="course-unit"><span class="course-kicker">Aula aprofundada · Qualificação</span><h2>Saiba se o contato está pronto para avançar</h2>
+<p>Antes de considerar uma oportunidade qualificada, confirme: você está falando com quem decide? O estabelecimento entendeu o que é o Fome Ninja? A necessidade ou o interesse foi identificado? As condições comerciais foram explicadas? Existe alguma dúvida pendente? A pessoa aceitou um próximo passo?</p>
+<p>Se a resposta for não, o objetivo pode ser agendar uma nova conversa ou enviar material autorizado. Não registre uma parceria como fechada só porque o proprietário foi educado ou aceitou receber um link.</p>
+<div class="course-example"><b>Exercício:</b> escreva três perguntas que faria a uma pizzaria, um benefício que poderia apresentar dependendo das respostas e um próximo passo possível. Depois, explique por que não prometeria aumento de vendas nem disponibilidade garantida de entregadores.</div></div>
+
+  <div class="stepnav"><button class="ghost" onclick="go('lesson4')">← Anterior</button><button class="btn" onclick="complete('lesson5','objections')">Concluir aula →</button></div>
+ </section>
+
+
+ <section id="negotiation" class="page lesson">
+  <div class="eyebrow">Módulo 06 · Negociação avançada</div>
+  <h1>Negocie com método, não com pressão</h1>
+  <p class="lead">Seu trabalho não é convencer qualquer restaurante a qualquer custo. É descobrir se o Fome Ninja resolve uma necessidade real, explicar a proposta com clareza e combinar um próximo passo concreto.</p>
+
+  <div class="callout good"><b>Princípio central:</b> uma boa negociação termina com clareza para os dois lados. Não esconda custos, não prometa resultados e não pressione o proprietário a decidir na hora.</div>
+
+  <div class="panel">
+   <h2>O limite da sua função</h2>
+   <p>Você não precisa ensinar o proprietário a cadastrar produtos, configurar o painel ou resolver problemas técnicos. Seu trabalho termina quando a oportunidade está bem explicada e o próximo passo está combinado.</p>
+   <div class="role-grid">
+    <div class="role-card sales"><h3>Você conduz a venda</h3><p>Entende a necessidade, demonstra valor, explica preços e condições, responde dúvidas comerciais e registra o interesse.</p></div>
+    <div class="role-card support"><h3>O suporte conduz a ativação</h3><p>Assume o acompanhamento do cadastro, configuração e orientação prática de uso. Se surgir uma dúvida técnica, encaminhe em vez de improvisar.</p></div>
+   </div>
+  </div>
+<figure class="visual-guide">
+<img loading="lazy" alt="Infográfico de Negociação Avançada da Academia Fome Ninja: escuta ativa, perguntas de valor, condução sem pressão e fechamento consultivo" src="assets/negociacao-avancada.webp">
+<figcaption>Mapa visual da conversa comercial. Use como lembrete das etapas; as regras oficiais e os valores válidos são os descritos nas aulas deste treinamento.</figcaption>
+</figure>
+  <h2>1. Prepare-se antes de entrar</h2>
+  <div class="twocol">
+   <div class="mini"><h3>Conheça o estabelecimento</h3><p>Veja o tipo de comida, horário de funcionamento, canais de pedido e presença digital. Não presuma que sabe como a operação funciona.</p></div>
+   <div class="mini"><h3>Defina seu objetivo</h3><p>Em uma primeira conversa, o objetivo pode ser conseguir permissão para apresentar, entender a operação ou marcar uma demonstração — não necessariamente fechar o cadastro.</p></div>
+   <div class="mini"><h3>Tenha o material pronto</h3><p>Leve o link público, explicação das condições comerciais e contato de alguém da equipe para dúvidas técnicas ou operacionais.</p></div>
+   <div class="mini"><h3>Saiba seus limites</h3><p>Não invente descontos, isenções, prazos, cobertura de entregadores ou funcionalidades. Só ofereça condições autorizadas.</p></div>
+  </div>
+
+  <h2>2. Descubra antes de apresentar</h2>
+  <p>Faça perguntas abertas e dê espaço para o proprietário falar. Escolha duas ou três, sem transformar a conversa em interrogatório.</p>
+  <div class="panel">
+   <ul>
+    <li><b>“Hoje, por onde chegam a maioria dos pedidos?”</b> — ajuda a entender os canais atuais.</li>
+    <li><b>“O que funciona bem nesse processo e o que costuma dar trabalho?”</b> — revela pontos de atrito.</li>
+    <li><b>“Como vocês organizam as entregas?”</b> — identifica se usam equipe própria ou precisam de apoio.</li>
+    <li><b>“Quando pensa em outro canal de vendas, o que seria mais importante para vocês?”</b> — revela critérios de decisão.</li>
+    <li><b>“Quem costuma avaliar esse tipo de parceria?”</b> — identifica quem participa da decisão.</li>
+   </ul>
+  </div>
+  <div class="callout"><b>Escuta ativa:</b> repita resumidamente o que entendeu. Exemplo: “Então hoje vocês recebem pedidos principalmente pelo WhatsApp e a maior dificuldade é organizar os entregadores, certo?” Isso mostra atenção e evita apresentar algo que não responde à necessidade.</div>
+
+  <h2>3. Transforme recurso em benefício</h2>
+  <p>Não faça uma lista de funções sem contexto. Conecte o que a plataforma oferece ao que o comerciante disse que precisa.</p>
+  <div class="panel">
+   <div class="tablelike">
+    <div><b>Se ele disser…</b><b>Você pode conectar com…</b></div>
+    <div><span>“Quero aparecer em mais lugares.”</span><span>Vitrine digital e mais um canal de pedidos.</span></div>
+    <div><span>“Quero organizar os pedidos.”</span><span>Recebimento e acompanhamento pelo ambiente do restaurante.</span></div>
+    <div><span>“Já tenho entregadores.”</span><span>Possibilidade de continuar com a equipe própria.</span></div>
+    <div><span>“Às vezes falta entregador.”</span><span>Possibilidade de solicitar a rede Ninja, conforme cobertura e disponibilidade.</span></div>
+   </div>
+  </div>
+
+  <h2>4. Apresente a proposta em uma sequência simples</h2>
+  <div class="panel">
+   <ol>
+    <li><b>Contexto:</b> relembre a necessidade que o proprietário mencionou.</li>
+    <li><b>Solução:</b> mostre apenas os recursos relevantes do Fome Ninja.</li>
+    <li><b>Demonstração:</b> abra a página pública e explique como o cliente encontra o cardápio e faz um pedido. O app do restaurante deve ser demonstrado quando estiver disponível.</li>
+    <li><b>Condições:</b> explique os três meses gratuitos, a mensalidade condicional e as taxas por item.</li>
+    <li><b>Verificação:</b> pergunte o que ficou claro e se existe alguma dúvida.</li>
+    <li><b>Próximo passo:</b> proponha uma ação específica e sem pressão.</li>
+   </ol>
+  </div>
+
+  <h2>5. Como conversar sobre preço</h2>
+  <p>Fale das condições antes de pedir qualquer compromisso. Explique com exemplos e confirme se o proprietário entendeu.</p>
+  <div class="twocol">
+   <div class="mini"><h3>Se comparar só a taxa</h3><p>Mostre como a cobrança é calculada por item e convide o comerciante a simular com o cardápio real. Não compare com concorrentes usando percentuais não verificados.</p></div>
+   <div class="mini"><h3>Se perguntar “quanto vou lucrar?”</h3><p>Explique que não dá para garantir lucro. A rentabilidade depende de preço, custo dos produtos, volume de pedidos, entrega, taxas e operação.</p></div>
+  </div>
+  <div class="callout">Atenção: a taxa de R$ 1 se aplica a cada item de até R$ 10; a taxa de R$ 2 se aplica a cada item acima de R$ 10. A mensalidade de R$ 50 é cobrada somente após os três meses gratuitos e se o estabelecimento atingir pelo menos R$ 2.000 em vendas no mês. Se houver dúvida sobre a base de cálculo, cancelamentos, estornos ou tarifas de pagamento, confirme a regra atual com a equipe antes de responder.</div>
+
+  <h2>6. Fechamento sem pressão</h2>
+  <p>Fechar não significa insistir até ouvir “sim”. Significa deixar claro o que foi decidido e qual é o próximo passo.</p>
+  <div class="panel">
+   <h3>Quando o proprietário demonstrar interesse</h3>
+   <p>“Ótimo. Para avançarmos, posso te explicar o que precisamos para cadastrar o estabelecimento e combinar um horário para configurar o cardápio. Você prefere ver isso agora ou agendamos um momento mais tranquilo?”</p>
+   <h3>Quando ele precisar pensar</h3>
+   <p>“Sem problema. Vou te enviar um resumo das condições e o link para conhecer a plataforma. Posso voltar a falar com você em um dia que seja melhor?”</p>
+   <h3>Quando não for o momento</h3>
+   <p>“Entendo. Obrigado por me receber. Posso deixar meu contato caso queira conhecer a plataforma mais adiante?”</p>
+  </div>
+
+  <h2>7. Acompanhamento depois da visita</h2>
+  <div class="panel">
+   <p><b>Mensagem curta para quem demonstrou interesse:</b></p>
+   <p>“Olá! Obrigado pelo tempo hoje. Como conversamos, estou enviando o link do Fome Ninja para você conhecer a plataforma: https://fomeninja.com.br. Se surgir alguma dúvida sobre o funcionamento ou as condições para o restaurante, pode me chamar. Podemos combinar o próximo passo quando for melhor para você.”</p>
+   <button class="btn secondary" onclick="copyText('Olá! Obrigado pelo tempo hoje. Como conversamos, estou enviando o link do Fome Ninja para você conhecer a plataforma: https://fomeninja.com.br. Se surgir alguma dúvida sobre o funcionamento ou as condições para o restaurante, pode me chamar. Podemos combinar o próximo passo quando for melhor para você.')">Copiar mensagem de acompanhamento</button>
+  </div>
+  <p><b>Organize cada contato:</b> anote nome do estabelecimento, pessoa com quem falou, necessidade identificada, dúvidas pendentes, interesse demonstrado e data combinada para retorno. Faça o acompanhamento no prazo combinado; evite mensagens repetidas ou insistentes.</p>
+
+  <h2>8. Treino rápido: escolha a melhor resposta</h2>
+  <div class="panel" id="negotiationPractice">
+   <p><b>O proprietário diz:</b> “Já tenho um sistema e não quero complicar minha operação.”</p>
+   <label class="quizopt"><input type="radio" name="negPractice" value="a">“Então você precisa trocar, porque o nosso é melhor.”</label>
+   <label class="quizopt"><input type="radio" name="negPractice" value="b">“Entendo. O que você mais valoriza no sistema atual? Posso mostrar como o Fome Ninja funciona e você avalia se pode complementar o que já utiliza, sem assumir compromisso agora.”</label>
+   <label class="quizopt"><input type="radio" name="negPractice" value="c">“Se fechar hoje, garanto que vai vender muito mais.”</label>
+   <button class="btn" onclick="checkNegotiationPractice()">Verificar resposta</button>
+   <div class="feedback" id="negPracticeFeedback"></div>
+  </div>
+
+  <h2>Checklist de uma negociação bem conduzida</h2>
+  <ul>
+   <li>Entendi como o restaurante trabalha hoje.</li>
+   <li>Identifiquei uma necessidade real, sem presumir.</li>
+   <li>Apresentei benefícios ligados a essa necessidade.</li>
+   <li>Expliquei todas as condições comerciais com transparência.</li>
+   <li>Não prometi vendas, lucro ou entregadores sempre disponíveis.</li>
+   <li>Combinei um próximo passo claro ou respeitei a decisão do proprietário.</li>
+  </ul>
+  
+<div class="course-unit"><span class="course-kicker">Aprofundamento · Método consultivo</span><h2>Negociação não é insistência</h2>
+<p>O objetivo não é convencer qualquer restaurante a entrar. É ajudar o responsável a entender a proposta e decidir se ela faz sentido. Uma negociação bem conduzida pode terminar com uma parceria, um retorno agendado ou até um “não” respeitado. O que não pode acontecer é o proprietário sair com uma informação falsa.</p>
+<h3>Use a sequência ouvir → confirmar → conectar → demonstrar → combinar</h3>
+<div class="course-step"><div class="stepnum">1</div><div><h3>Ouvir</h3><p>Deixe o proprietário explicar como trabalha e o que considera importante.</p></div></div>
+<div class="course-step"><div class="stepnum">2</div><div><h3>Confirmar</h3><p>Resuma a situação e pergunte se entendeu corretamente.</p></div></div>
+<div class="course-step"><div class="stepnum">3</div><div><h3>Conectar</h3><p>Apresente somente os recursos que respondem ao que foi dito.</p></div></div>
+<div class="course-step"><div class="stepnum">4</div><div><h3>Demonstrar</h3><p>Mostre o fluxo real e explique as condições com transparência.</p></div></div>
+<div class="course-step"><div class="stepnum">5</div><div><h3>Combinar</h3><p>Defina o próximo passo, o responsável e o momento do retorno.</p></div></div>
+<div class="course-example"><b>Exemplo:</b> “Você comentou que já tem entregadores e gostaria de avaliar outra vitrine digital. Então, talvez o ponto mais interessante seja conhecer o cardápio e o fluxo de pedidos. Você pode manter sua equipe própria. Quer que eu mostre como funciona a experiência do cliente?”</div></div>
+<div class="course-unit"><span class="course-kicker">Aprofundamento · Descobrir a objeção real</span><h2>Não responda antes de entender</h2>
+<p>Uma frase curta pode esconder preocupações diferentes. “Está caro” pode significar dúvida sobre a taxa por item, preocupação com a margem ou comparação com outro serviço. “Não tenho tempo” pode significar falta de interesse ou apenas que o momento está ruim.</p>
+<div class="course-script"><small>“Está caro”</small>“Entendo. Sua preocupação maior é a taxa por item, a mensalidade depois do período inicial ou o custo total em relação ao seu volume de pedidos?”</div>
+<div class="course-script"><small>“Não tenho tempo”</small>“Sem problema. Prefere que eu deixe um resumo agora ou que volte em um horário mais tranquilo?”</div>
+<div class="course-script"><small>“Já tenho aplicativo”</small>“Legal. O que funciona melhor para vocês nesse canal hoje? Existe interesse em avaliar mais uma vitrine, sem precisar abandonar o que já utilizam?”</div>
+<p>Reconhecer a preocupação não significa concordar com uma informação incorreta. Esclareça com fatos e pergunte se a dúvida foi resolvida.</p></div>
+<div class="course-unit"><span class="course-kicker">Aprofundamento · Fechamento</span><h2>Feche o próximo passo, não force a decisão</h2>
+<div class="course-grid"><div class="course-card"><h3>Quer avançar</h3><p>“Ótimo. Vou encaminhar seu contato para o suporte orientar os próximos passos.”</p></div><div class="course-card"><h3>Vai falar com sócio</h3><p>“Posso enviar um resumo das condições para vocês avaliarem juntos?”</p></div><div class="course-card"><h3>Quer pensar</h3><p>“Claro. Posso retornar no dia que for melhor para você?”</p></div><div class="course-card"><h3>Não tem interesse</h3><p>“Entendo. Obrigado por me receber. Respeito sua decisão.”</p></div></div>
+<p>Não invente escassez, não diga que a condição acaba hoje se isso não for verdade e não ofereça desconto sem autorização. A confiança é mais importante do que conseguir uma resposta imediata.</p></div>
+
+  <div class="stepnav"><button class="ghost" onclick="go('lesson5')">← Aula anterior</button><button class="btn" onclick="complete('negotiation','objections')">Concluir aula →</button></div>
+ </section>
+
+ <section id="objections" class="page lesson">
+  <div class="eyebrow">Treino de conversação</div><h1>Objeções e perguntas comuns</h1><p class="lead">Toque em cada pergunta para estudar uma resposta possível. Adapte a conversa sem alterar as condições reais do produto.</p>
+  <div id="objectionList"></div>
+  <div class="callout">Se o proprietário fizer uma pergunta sobre prazo de repasse, tarifas bancárias, cobertura, suporte, cancelamentos ou alguma funcionalidade específica que não esteja descrita aqui, não improvise. Diga que vai confirmar com a equipe.</div>
+  
+<div class="course-unit"><span class="course-kicker">Treino de negociação</span><h2>Um método para responder a qualquer objeção</h2>
+<div class="course-step"><div class="stepnum">1</div><div><h3>Escute sem interromper</h3><p>Deixe o proprietário terminar e identifique a preocupação central.</p></div></div>
+<div class="course-step"><div class="stepnum">2</div><div><h3>Reconheça a preocupação</h3><p>“Entendo por que isso é importante para você.”</p></div></div>
+<div class="course-step"><div class="stepnum">3</div><div><h3>Faça uma pergunta</h3><p>Descubra se a questão é custo, tempo, logística, divulgação, confiança ou decisão de outra pessoa.</p></div></div>
+<div class="course-step"><div class="stepnum">4</div><div><h3>Responda com fatos</h3><p>Use apenas informações confirmadas e pergunte se a dúvida foi esclarecida.</p></div></div>
+<h3>Respostas para situações adicionais</h3>
+<p><b>“Ninguém conhece a plataforma.”</b> “É uma preocupação válida. Estamos construindo a presença do Fome Ninja na região e não vou prometer um volume que não posso comprovar. Posso explicar as ações de divulgação que estão confirmadas para você avaliar.”</p>
+<p><b>“Não quero aprender outro sistema.”</b> “Minha função é apresentar a proposta. Se decidir avançar, o suporte acompanha o cadastro, a configuração e orienta o uso.”</p>
+<p><b>“Quero desconto.”</b> “Posso registrar a solicitação e consultar a equipe responsável. Não consigo aprovar uma condição especial sem autorização.”</p>
+<p><b>“Preciso falar com meu sócio.”</b> “Claro. Posso enviar um resumo das condições para vocês avaliarem juntos e combinar uma conversa com os responsáveis?”</p>
+<p><b>“Quero garantia de divulgação.”</b> “Posso apresentar as ações de divulgação que estão confirmadas. Não seria correto garantir alcance ou quantidade de pedidos.”</p>
+<p><b>“E se eu tiver um problema técnico?”</b> “O suporte orienta cadastro, configuração e utilização. Eu encaminho seu contato e acompanho a parte comercial.”</p>
+<p><b>“Não quero receber mensagens insistentes.”</b> “Tudo bem. Posso encerrar o contato ou retornar somente se você pedir. Respeito sua preferência.”</p>
+<div class="course-note warn">Não use pressão, constrangimento, informação falsa ou promessa que a equipe não autorizou. Se o comerciante disser que não quer contato, respeite.</div></div>
+
+  <div class="stepnav"><button class="ghost" onclick="go('lesson5')">← Aula anterior</button><button class="btn" onclick="complete('objections','followup')">Ir para o desafio →</button></div>
+ </section>
+
+ 
+<section id="followup" class="page lesson">
+ <div class="eyebrow">Módulo 08 · Acompanhamento e passagem ao suporte</div>
+ <h1>Da conversa à parceria bem encaminhada</h1>
+ <p class="lead">O trabalho comercial continua depois do primeiro “tenho interesse”. Organize o contato e faça uma passagem clara para que o suporte assuma cadastro, configuração e treinamento.</p>
+ <div class="course-unit"><span class="course-kicker">Aula 01 · Organização</span><h2>Controle cada oportunidade com clareza</h2>
+ <div class="course-step"><div class="stepnum">1</div><div><h3>Novo estabelecimento</h3><p>Foi identificado, mas ainda não houve conversa com o responsável.</p></div></div>
+ <div class="course-step"><div class="stepnum">2</div><div><h3>Primeiro contato</h3><p>Você se apresentou e descobriu se a pessoa aceita conhecer a proposta.</p></div></div>
+ <div class="course-step"><div class="stepnum">3</div><div><h3>Necessidade identificada</h3><p>Você registrou como o estabelecimento trabalha e o que gostaria de avaliar.</p></div></div>
+ <div class="course-step"><div class="stepnum">4</div><div><h3>Proposta apresentada</h3><p>O responsável recebeu a explicação do produto, das opções de entrega e das condições comerciais.</p></div></div>
+ <div class="course-step"><div class="stepnum">5</div><div><h3>Em avaliação</h3><p>O proprietário quer pensar, consultar um sócio ou esclarecer uma dúvida.</p></div></div>
+ <div class="course-step"><div class="stepnum">6</div><div><h3>Interesse confirmado</h3><p>O responsável aceitou avançar e sabe que o suporte dará continuidade.</p></div></div>
+ <div class="course-step"><div class="stepnum">7</div><div><h3>Encaminhado ao suporte</h3><p>O suporte recebe o contexto e assume cadastro, ativação, configuração e treinamento de uso.</p></div></div>
+ <p>Registre também “não tem interesse”, “não é o momento” e “sem retorno”. Não classifique uma conversa como parceria fechada antes da confirmação.</p></div>
+ <div class="course-unit"><span class="course-kicker">Aula 02 · Registro</span><h2>O que anotar depois da conversa</h2>
+ <ul><li>Nome do estabelecimento e região/bairro.</li><li>Nome e função da pessoa com quem conversou.</li><li>Canal de contato autorizado.</li><li>Como recebe pedidos e qual modelo de entrega utiliza.</li><li>Principal necessidade e motivo de interesse.</li><li>Quais condições comerciais foram explicadas.</li><li>Dúvidas que precisam de resposta da equipe.</li><li>Próxima ação, responsável e data combinada.</li><li>Status real do contato.</li></ul>
+ <div class="course-note warn"><b>Privacidade:</b> registre apenas informações comerciais necessárias. Não guarde senhas, dados bancários ou documentos pessoais em anotações informais. O cadastro deve ocorrer pelo canal oficial e com orientação do suporte.</div></div>
+ <div class="course-unit"><span class="course-kicker">Aula 03 · Follow-up</span><h2>Faça acompanhamento sem ser insistente</h2>
+ <ol><li>Antes de encerrar, pergunte se pode retornar e em qual data ou horário.</li><li>Envie somente o material que prometeu.</li><li>No retorno, relembre o assunto e a necessidade mencionada.</li><li>Pergunte se conseguiu avaliar e se existe alguma dúvida.</li><li>Se não houver interesse, respeite a decisão e encerre o contato conforme a preferência da pessoa.</li></ol>
+ <div class="course-script"><small>Mensagem após uma visita</small>“Olá! Obrigado por me receber hoje. Como conversamos, estou enviando o link do Fome Ninja: https://fomeninja.com.br. Sua principal dúvida foi [dúvida]. Vou confirmar essa informação com a equipe e retorno no momento que combinamos.”</div></div>
+ <div class="course-unit"><span class="course-kicker">Aula 04 · Passagem ao suporte</span><h2>O restaurante não deve precisar contar tudo novamente</h2>
+ <p>O suporte precisa receber um resumo comercial para entender o contexto. Encaminhe o que foi conversado, o que o estabelecimento espera, quais condições foram explicadas e quais dúvidas continuam pendentes.</p>
+ <div class="course-example"><b>Modelo de resumo interno</b><br>Estabelecimento: [nome].<br>Responsável: [nome/função].<br>Necessidade identificada: [resumo].<br>Modelo de entrega: [própria / quer avaliar rede / dúvida].<br>Condições explicadas: [sim/não].<br>Dúvidas pendentes: [lista].<br>Próxima ação: [ação/data/horário].<br>Contato autorizado: [canal].</div>
+ <div class="course-script"><small>Como apresentar o suporte</small>“Agora vou encaminhar seu contato para nossa equipe de suporte. Eles orientarão o cadastro, a configuração e o uso da plataforma. Eu continuo acompanhando a parte comercial, mas o treinamento prático será feito por eles.”</div>
+ <h3>Critério de uma boa passagem</h3><p>O proprietário sabe o que acontece a seguir, o suporte tem o contexto necessário e o representante continua acompanhando o relacionamento comercial sem assumir tarefas técnicas.</p></div>
+ <div class="stepnav"><button class="ghost" onclick="go('objections')">← Objeções</button><button class="btn" onclick="complete('followup','quiz')">Concluir módulo →</button></div>
+</section>
+
+<section id="quiz" class="page lesson">
+  <div class="eyebrow">Avaliação de aprendizagem</div><h1>Desafio do representante</h1><p class="lead">Responda às 12 questões. Leia as explicações após conferir e alcance pelo menos 80% para concluir o treinamento.</p>
+  <div class="panel" id="quizPanel">
+   <div id="questionArea"></div><button class="btn" id="checkQuiz">Conferir respostas</button><div class="feedback" id="quizFeedback"></div>
+  </div>
+  <div class="panel"><h2>Antes de representar o Fome Ninja</h2><ul><li>Confirme com a equipe qualquer informação operacional que não esteja neste curso.</li><li>Use somente preços, condições e funcionalidades aprovadas.</li><li>Não garanta vendas, lucro ou volume de pedidos.</li><li>Registre as dúvidas dos comerciantes para ajudar a melhorar o produto.</li></ul></div>
+  <button class="btn" onclick="finishQuiz()">Concluir treinamento</button>
+  <div class="stepnav"><button class="ghost" onclick="go('objections')">← Revisar objeções</button><button class="ghost" onclick="go('home')">Voltar ao início</button></div>
+ </section>
+
+ <div class="footer"><span>🥷 Academia Fome Ninja · Material de treinamento interno</span><span>Conheça. Demonstre. Construa parcerias.</span></div>
+</main>
+</div>
+<script>
+const pages=['home','lesson1','lesson2','lesson3','simulator','lesson4','lesson5','negotiation','objections','followup','quiz'];
+const lessons=['lesson1','lesson2','lesson3','simulator','lesson4','lesson5','negotiation','objections','followup','quiz'];
+let done=JSON.parse(localStorage.getItem('fnAcademyDone')||'[]');
+function checkNegotiationPractice(){const v=document.querySelector('input[name="negPractice"]:checked');const f=document.getElementById('negPracticeFeedback');f.className='feedback show '+(v&&v.value==='b'?'ok':'no');f.textContent=!v?'Escolha uma resposta primeiro.':v.value==='b'?'Boa escolha! Você reconhece a preocupação, faz uma pergunta e oferece uma avaliação sem pressionar nem prometer resultados.':'Essa resposta pode gerar resistência ou criar uma promessa indevida. Tente novamente: escute, entenda o sistema atual e apresente o Fome Ninja como uma opção para avaliar.';}
+function updateProgress(){let n=done.length;let p=Math.round(n/lessons.length*100);document.getElementById('progressText').textContent=p+'%';document.getElementById('progressFill').style.width=p+'%';document.getElementById('progressSub').textContent=n===0?'Comece pelo primeiro módulo':n+' de '+lessons.length+' etapas concluídas';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('done',done.includes(b.dataset.page)));}
+function go(id){document.querySelectorAll('.page').forEach(x=>x.style.display='none');document.getElementById(id).style.display='block';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function complete(id,next){if(!done.includes(id))done.push(id);localStorage.setItem('fnAcademyDone',JSON.stringify(done));updateProgress();go(next);}
+let toastTimer;function showToast(msg){const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);}
+function copyText(t){if(navigator.clipboard){navigator.clipboard.writeText(t).then(()=>showToast('Texto copiado para a área de transferência!')).catch(()=>showToast('Não foi possível copiar automaticamente.'));}else alert(t);}
+document.getElementById('reset').onclick=()=>{if(confirm('Quer apagar o progresso salvo neste aparelho?')){done=[];localStorage.removeItem('fnAcademyDone');
+const lb=document.getElementById('lightbox'),lbImg=document.getElementById('lightboxImg');
+document.querySelectorAll('.visual-guide img').forEach(img=>{img.title='Clique para ampliar';img.addEventListener('click',()=>{lbImg.src=img.src;lbImg.alt=img.alt;lb.classList.add('open');});});
+lb.addEventListener('click',()=>lb.classList.remove('open'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});
+updateProgress();go('home');}};
+let scale=1;document.getElementById('fontUp').onclick=()=>{scale=Math.min(1.3,scale+.08);document.documentElement.style.setProperty('--scale',scale)};document.getElementById('fontDown').onclick=()=>{scale=Math.max(.9,scale-.08);document.documentElement.style.setProperty('--scale',scale)};
+const fmt=v=>'R$ '+Number(v).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calc(){let sales=+salesEl.value,orders=+ordersEl.value,items=+itemsEl.value,price=+priceEl.value;let qty=orders*items,fee=price<=10?1:2,fees=qty*fee,monthly=sales>=2000?50:0;document.getElementById('salesOut').textContent='R$ '+sales.toLocaleString('pt-BR');document.getElementById('ordersOut').textContent=orders;document.getElementById('itemsOut').textContent=items;document.getElementById('priceOut').textContent=fmt(price);document.getElementById('feeTotal').textContent=fmt(fees);document.getElementById('feeRule').textContent=fmt(fee)+' por item × '+qty+' itens estimados';document.getElementById('qty').textContent=qty.toLocaleString('pt-BR');document.getElementById('unitFee').textContent=fmt(fee);document.getElementById('monthlyFee').textContent=fmt(monthly);document.getElementById('grandTotal').textContent=fmt(fees+monthly);}
+const salesEl=document.getElementById('sales'),ordersEl=document.getElementById('orders'),itemsEl=document.getElementById('items'),priceEl=document.getElementById('price');[salesEl,ordersEl,itemsEl,priceEl].forEach(e=>e.addEventListener('input',calc));calc();
+const objections=[
+['“Já trabalho com iFood. Por que usaria outro aplicativo?”','“A proposta não é pedir que você abandone o que já funciona. O Fome Ninja pode ser mais um canal de pedidos. Você pode conhecer a plataforma, avaliar as condições e decidir se faz sentido complementar seus canais atuais.”'],
+['“Qual é a cobrança?”','“São três meses gratuitos. Depois, a mensalidade de R$ 50 só é aplicada se as vendas do restaurante atingirem pelo menos R$ 2.000 no mês. Também existe taxa por item: R$ 1 para itens de até R$ 10 e R$ 2 para itens acima de R$ 10.”'],
+['“Vocês ficam com o dinheiro do restaurante?”','“O pagamento utiliza divisão automática (split), conforme as regras da transação. Cada participante recebe sua parte. Posso confirmar com a equipe os detalhes de tarifas e prazos de recebimento para te passar a informação correta.”'],
+['“Sou obrigado a usar os entregadores de vocês?”','“Não. O estabelecimento pode continuar usando seus próprios entregadores ou solicitar entregadores da rede Ninja, conforme disponibilidade e cobertura.”'],
+['“Vocês garantem que vou vender mais?”','“Nenhuma plataforma séria deve prometer um volume garantido de vendas. O que podemos oferecer é mais um canal digital para apresentar seus produtos e receber pedidos. O resultado depende de vários fatores, como divulgação, preço, atendimento e demanda.”'],
+['“Como os clientes vão conhecer meu restaurante?”','“A plataforma oferece uma vitrine para os estabelecimentos. O plano é fortalecer a divulgação ao consumidor depois de formar uma base inicial de restaurantes parceiros. Posso explicar o estágio atual das ações de divulgação.”'],
+['“E se eu não atingir R$ 2 mil?”','“Pelas condições atuais, depois dos três meses gratuitos, a mensalidade de R$ 50 só é cobrada quando o estabelecimento atinge pelo menos R$ 2.000 em vendas no mês. A taxa por item continua sendo calculada conforme os itens vendidos pela plataforma.”'],
+['“Preciso decidir agora?”','“Não. Posso te apresentar como funciona, deixar as informações e combinar um momento para tirar dúvidas. O importante é você entender a proposta antes de decidir.”']
+];
+document.getElementById('objectionList').innerHTML=objections.map((o,i)=>`<div class="objection"><button aria-expanded="false" onclick="this.parentElement.classList.toggle('open');this.setAttribute('aria-expanded',this.parentElement.classList.contains('open'))"><span>${o[0]}</span><span>＋</span></button><div class="answer">${o[1]}</div></div>`).join('');
+const questions=[
+{q:'Qual é a proposta central do Fome Ninja?',a:['Substituir todos os aplicativos','Ser mais um canal digital para apresentar o estabelecimento e receber pedidos','Garantir um número mínimo de vendas'],c:1,e:'O posicionamento é ser mais um canal. Não prometa substituição ou volume garantido.'},
+{q:'Quais pedidos o painel do restaurante acompanha?',a:['Todos os pedidos de WhatsApp e outros aplicativos automaticamente','Os pedidos realizados pelo Fome Ninja','Qualquer pedido feito por telefone'],c:1,e:'Não prometa integração automática de canais externos.'},
+{q:'O que fazer antes de apresentar benefícios?',a:['Perguntar como o restaurante trabalha e ouvir','Dizer quais problemas o dono tem','Comparar com concorrentes'],c:0,e:'Diagnostique antes de apresentar. Pergunte, escute e confirme.'},
+{q:'Qual é a taxa para um item de exatamente R$ 10?',a:['R$ 1','R$ 2','Não há taxa'],c:0,e:'Até R$ 10, inclusive, a taxa é R$ 1 por item.'},
+{q:'Qual é a taxa para um item de R$ 10,01?',a:['R$ 1','R$ 2','R$ 0,10'],c:1,e:'Acima de R$ 10, a taxa é R$ 2 por item.'},
+{q:'Quando é aplicada a mensalidade de R$ 50?',a:['Desde o cadastro','Depois dos três meses gratuitos, quando as vendas do mês atingem pelo menos R$ 2.000','Somente se usar entregador Ninja'],c:1,e:'A mensalidade condicional é separada da taxa por item.'},
+{q:'O que está abrangido pelos três meses gratuitos, conforme as condições apresentadas?',a:['Todas as taxas e tarifas estão garantidamente zeradas','O período inicial gratuito da mensalidade; outras isenções precisam ser confirmadas','Pedidos garantidos por três meses'],c:1,e:'Não prometa isenção da taxa por item ou de tarifas de pagamento sem confirmação.'},
+{q:'Como explicar o split?',a:['O representante recebe e divide manualmente','É a divisão automática conforme regras configuradas; prazos e tarifas precisam ser confirmados','Significa que não existe tarifa de pagamento'],c:1,e:'Explique a ideia geral e encaminhe detalhes financeiros específicos.'},
+{q:'O restaurante é obrigado a usar a rede Ninja?',a:['Sim, sempre','Não. Pode usar equipe própria ou solicitar a rede conforme disponibilidade','Só durante o teste'],c:1,e:'O estabelecimento pode manter seus próprios entregadores.'},
+{q:'O dono diz que já usa outros aplicativos. O que fazer?',a:['Dizer que os concorrentes são ruins','Exigir que ele troque','Entender o que funciona e apresentar o Fome Ninja como possível complemento'],c:2,e:'Respeite o canal atual e investigue se existe interesse em complementar.'},
+{q:'Você não sabe o prazo de recebimento. Como responder?',a:['Prometer mesmo dia','Chutar uma estimativa','Registrar a pergunta e confirmar com a equipe'],c:2,e:'Não invente prazo, tarifa ou regra financeira.'},
+{q:'Após o interesse do restaurante, qual é sua função?',a:['Ensinar sozinho todas as configurações','Passar o contexto ao suporte, que orienta cadastro, ativação e uso','Guardar senhas e dados bancários em anotações'],c:1,e:'O representante conduz a venda; o suporte cuida do processo técnico e do treinamento de uso.'}
+];
+document.getElementById('questionArea').innerHTML=questions.map((q,i)=>`<div style="margin-bottom:22px"><b>${i+1}. ${q.q}</b>${q.a.map((a,j)=>`<label class="quizopt"><input type="radio" name="q${i}" value="${j}">${a}</label>`).join('')}<div id="qfb${i}" style="display:none;margin-top:8px;padding:10px;border-radius:9px;background:#202329;color:#dbe0e7;font-size:.9rem"></div></div>`).join('');
+document.getElementById('checkQuiz').onclick=()=>{
+ let score=0,missing=0;
+ questions.forEach((q,i)=>{
+  const v=document.querySelector(`input[name="q${i}"]:checked`);
+  const f=document.getElementById(`qfb${i}`);
+  f.style.display='block';
+  if(!v){missing++;f.textContent='Ainda não respondida. Escolha uma alternativa.';}
+  else if(+v.value===q.c){score++;f.textContent='Correto. '+q.e;}
+  else{f.textContent='Revise: '+q.e+' Resposta correta: '+q.a[q.c]+'.';}
+ });
+ const pass=score>=Math.ceil(questions.length*.8);
+ const fb=document.getElementById('quizFeedback');
+ fb.className='feedback show '+(pass&&!missing?'ok':'no');
+ fb.textContent=missing?`Você acertou ${score} de ${questions.length}. Responda às ${missing} questão(ões) que faltam.`:`Resultado: ${score} de ${questions.length}. `+(pass?'Você atingiu a pontuação mínima de 80%. Leia as explicações para consolidar o aprendizado.':'Você ainda não atingiu 80%. Revise os módulos e tente novamente.');
+};
+function finishQuiz(){
+ document.getElementById('checkQuiz').click();
+ const all=questions.every((q,i)=>document.querySelector(`input[name="q${i}"]:checked`));
+ if(!all)return;
+ const score=questions.filter((q,i)=>+document.querySelector(`input[name="q${i}"]:checked`).value===q.c).length;
+ if(score>=Math.ceil(questions.length*.8)){
+  if(!done.includes('quiz'))done.push('quiz');
+  localStorage.setItem('fnAcademyDone',JSON.stringify(done));
+  updateProgress();
+  alert('Avaliação concluída! Você atingiu a pontuação mínima. Confirme com a equipe qualquer atualização comercial ou operacional antes das visitas.');
+ }else alert('Ainda não atingiu 80%. Revise as explicações exibidas e tente novamente.');
+}
+updateProgress();go('home');
+</script>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="lightbox" class="lightbox" role="dialog" aria-label="Visualizar imagem ampliada"><img id="lightboxImg" alt=""></div>
+</body></html>

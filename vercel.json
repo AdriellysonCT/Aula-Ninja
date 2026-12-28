@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/academia_fome_ninja_completo.html",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
