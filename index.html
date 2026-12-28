@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#101010">
 <title>Academia Fome Ninja | Treinamento Comercial</title>
+<link rel="icon" type="image/png" href="assets/icone.png">
+<link rel="apple-touch-icon" href="assets/icone.png">
 <style>
 :root{--bg:#0b0c0e;--panel:#15171b;--panel2:#1d2025;--line:#2a2e35;--text:#f5f6f7;--muted:#aeb4bd;--orange:#ff7a18;--orange2:#ff9b45;--green:#55d69e;--radius:18px;--scale:1}
 *{box-sizing:border-box}html{scroll-behavior:smooth;font-size:calc(16px * var(--scale))}
@@ -108,12 +110,13 @@ main{min-width:0;padding:28px clamp(18px,4vw,58px) 70px;max-width:1400px;width:1
   .stats{grid-template-columns:repeat(3,1fr);gap:6px}.stat{padding:10px 8px;text-align:center}.stat b{font-size:.98rem}.stat span{font-size:.66rem;line-height:1.25;display:block}
 }
 
+.mark{overflow:hidden;padding:0;background:transparent}.mark img{width:100%;height:100%;object-fit:cover;display:block;border-radius:inherit}
 </style>
 </head>
 <body>
 <div class="shell">
 <aside class="sidebar">
- <div class="brand"><div class="mark">🥷</div><div><strong>FOME NINJA</strong><small>ACADEMIA COMERCIAL</small></div></div>
+ <div class="brand"><div class="mark"><img src="assets/icone.png" alt="Fome Ninja"></div><div><strong>FOME NINJA</strong><small>ACADEMIA COMERCIAL</small></div></div>
  <div class="progressbox"><div class="progressrow"><span>Seu treinamento</span><b id="progressText">0%</b></div><div class="track"><div class="fill" id="progressFill"></div></div><small class="muted" id="progressSub">Comece pelo primeiro módulo</small></div>
  <div class="navlabel">Navegação</div>
  <nav class="nav">
